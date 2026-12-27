@@ -1,0 +1,59 @@
+{
+  "name": "@velakit/themeform",
+  "version": "0.0.0",
+  "description": "Accessible light and dark design tokens from your exact brand color",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/velakit/themeform.git",
+    "directory": "packages/themeform"
+  },
+  "homepage": "https://velakit.github.io/themeform/",
+  "bugs": {
+    "url": "https://github.com/velakit/themeform/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "design-tokens",
+    "design-system",
+    "theme",
+    "palette",
+    "contrast",
+    "accessibility",
+    "wcag",
+    "oklch",
+    "dark-mode",
+    "css-variables"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "bun run build",
+    "test": "bun test ./test",
+    "typecheck": "tsc -p tsconfig.check.json --noEmit",
+    "check-types": "tsc -p tsconfig.check.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/culori": "^4.0.1",
+    "@types/node": "^26.4.1",
+    "culori": "^4.0.2",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
