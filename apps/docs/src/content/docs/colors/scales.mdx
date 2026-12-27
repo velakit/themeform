@@ -1,0 +1,25 @@
+---
+title: Scales
+description: How the steps from 50 to 950 are solved.
+---
+
+import ScaleSteps from '../../../components/specimens/ScaleSteps.astro';
+import { SITE_BRAND } from '../../../lib/site-theme';
+
+Each color becomes eleven steps per mode. `50` is the lightest and `950` the darkest in both modes, as in Tailwind.
+
+<ScaleSteps primary={SITE_BRAND} />
+
+The two columns differ because a tint that shows on white does not show on near-black.
+
+## Steps are solved, not fixed
+
+Themeform walks from the background, through your color, to near-black or near-white. Each step is the first color on that path to reach a contrast target. The targets come from your [surfaces](/colors/surfaces/), so they still hold when the backgrounds change.
+
+## Your color sits beside the scale
+
+The exact input is kept as `source`, without a step number. A blue such as `#2563eb` belongs near the middle and a pale pink near the light end. Forcing both into `500` would break the contrast of the steps around them.
+
+## Yellow turns toward amber
+
+Yellow that darkens at a constant hue looks olive. In light mode, Themeform turns yellows toward amber as they darken.

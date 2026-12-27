@@ -1,0 +1,8 @@
+---
+/** Adds the theme that Themeform generates for this site. `theme.css` maps it to Starlight. */
+import Default from '@astrojs/starlight/components/Head.astro';
+import { siteCss, siteSystem } from '../../lib/site-theme';
+---
+
+<Default />
+<style is:inline data-theme-css set:html={siteCss(siteSystem())}></style>

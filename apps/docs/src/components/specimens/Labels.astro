@@ -1,0 +1,60 @@
+---
+/** Buttons in several exact brand colors, with the label Themeform chose and its ratio. */
+import { createDesignSystem } from '@velakit/themeform';
+
+interface Props {
+  colors: string[];
+}
+
+const buttons = Astro.props.colors.map((primary) => {
+  const { light, contrast } = createDesignSystem({ brand: { primary } });
+  const pair = contrast.find(
+    ({ mode, foreground, background }) =>
+      mode === 'light' && foreground === 'primary.onSolid' && background === 'primary.solid',
+  );
+
+  if (!pair) {
+    throw new Error(`No label pairing for ${primary}`);
+  }
+
+  return {
+    primary,
+    label: light.families.primary?.roles.onSolid.value,
+    ratio: (Math.floor(pair.ratio * 100) / 100).toFixed(2),
+  };
+});
+---
+
+<ul class="not-content">
+  {
+    buttons.map(({ primary, label, ratio }) => (
+      <li style={`background:${primary};color:${label}`}>
+        <code>{primary}</code>
+        <span>{ratio}:1</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: 0.5rem;
+    margin-block: 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.8rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: var(--sl-font-mono);
+  }
+</style>

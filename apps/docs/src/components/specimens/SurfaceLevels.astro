@@ -1,0 +1,92 @@
+---
+/** The three appearances side by side, computed at build time. */
+import { type Appearance, type Mode, createDesignSystem } from '@velakit/themeform';
+
+interface Props {
+  primary: string;
+}
+
+const { primary } = Astro.props;
+const appearances: Appearance[] = ['neutral', 'balanced', 'expressive'];
+const modes: Mode[] = ['light', 'dark'];
+const themes = appearances.map((appearance) => ({
+  appearance,
+  system: createDesignSystem({ brand: { primary }, appearance }),
+}));
+---
+
+<div class="levels not-content">
+  {
+    themes.map(({ appearance, system }) => (
+      <figure>
+        <figcaption>{appearance}</figcaption>
+        {modes.map((mode) => {
+          const { surface, content, border } = system[mode];
+          const line = `1px solid ${border.default.value}`;
+
+          return (
+            <div
+              class="page"
+              style={`background:${surface.canvas.value};color:${content.default.value};border:${line}`}
+            >
+              <span>
+                canvas <code>{surface.canvas.value}</code>
+              </span>
+              <div style={`background:${surface.raised.value};border:${line}`}>
+                raised <code>{surface.raised.value}</code>
+              </div>
+              <div style={`background:${surface.overlay.value};border:${line}`}>
+                overlay <code>{surface.overlay.value}</code>
+              </div>
+              <div style={`background:${surface.muted.value};border:${line}`}>
+                muted <code>{surface.muted.value}</code>
+              </div>
+            </div>
+          );
+        })}
+      </figure>
+    ))
+  }
+</div>
+
+<style>
+  .levels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+    gap: 1rem;
+    margin-block: 1.5rem;
+  }
+
+  figure {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  figcaption {
+    font-weight: 650;
+  }
+
+  .page {
+    display: grid;
+    gap: 0.4rem;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    font-size: var(--sl-text-xs);
+  }
+
+  .page > * {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .page > div {
+    padding: 0.4rem 0.55rem;
+    border-radius: 0.3rem;
+  }
+
+  code {
+    font-family: var(--sl-font-mono);
+  }
+</style>

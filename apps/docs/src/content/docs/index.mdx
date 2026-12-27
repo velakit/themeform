@@ -1,0 +1,34 @@
+---
+title: Themeform
+description: Light and dark design tokens around your exact brand color, solved for contrast.
+template: splash
+hero:
+  tagline: Bring one color. Keep it exact.
+---
+
+This page wears the theme you picked above. Its background, text, links and borders are the variables Themeform generated, in the mode you are reading in.
+
+## One call for the colors, one for the CSS
+
+```ts
+import { createDesignSystem, toCss } from '@velakit/themeform';
+
+const system = createDesignSystem({
+  brand: { primary: '#12c46b' },
+  appearance: 'expressive',
+});
+const css = toCss(system);
+```
+
+`system` is plain data: every token, every measured contrast ratio, and any problem with the colors you chose. `css` is the same tokens as custom properties for both modes.
+
+## What gives way when colors conflict
+
+A yellow button cannot carry readable white text. Themeform keeps your yellow and changes the text.
+
+- **[Your color](/colors/scales/#your-color-sits-beside-the-scale)** is the main fill, unchanged, in both modes.
+- **[The label](/colors/contrast/#button-text-follows-the-fill)** on it turns dark when white is too faint.
+- **[Links](/colors/roles/)** use a separate shade that reads on every surface.
+- **[Surfaces](/colors/surfaces/)** stay gray, or take as much of the brand hue as you ask for.
+
+Themeform is not on npm yet. The engine and CSS output work today; [the roadmap](/roadmap/) lists the shadcn and Spartan outputs that come next.

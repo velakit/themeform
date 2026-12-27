@@ -1,0 +1,96 @@
+---
+/** Family roles as parts of real components, in both modes. Uses the site's own variables. */
+const modes = ['light', 'dark'];
+---
+
+<div class="roles not-content">
+  {
+    modes.map((mode) => (
+      <div class={`panel ${mode}`}>
+        <div class="row">
+          <span class="solid">solid + onSolid</span>
+          <span class="solid hover">solidHover</span>
+          <span class="solid active">solidActive</span>
+        </div>
+        <div class="row">
+          <span class="subtle">subtle + text</span>
+          <span class="subtle hover">subtleHover</span>
+          <span class="subtle active">subtleActive</span>
+        </div>
+        <div class="row">
+          <span class="border">border + text</span>
+          <span class="link">text, as a link</span>
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .roles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1rem;
+    margin-block: 1.5rem;
+  }
+
+  .panel {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--tf-border-default);
+    border-radius: 0.5rem;
+    background: var(--tf-surface-raised);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  span {
+    padding: 0.35rem 0.6rem;
+    border: 1px solid transparent;
+    border-radius: 0.35rem;
+    color: var(--tf-primary-text);
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+  }
+
+  .solid {
+    border-color: var(--tf-primary-outline);
+    background: var(--tf-primary-solid);
+    color: var(--tf-primary-on-solid);
+  }
+
+  .solid.hover {
+    background: var(--tf-primary-solid-hover);
+  }
+
+  .solid.active {
+    background: var(--tf-primary-solid-active);
+  }
+
+  .subtle {
+    background: var(--tf-primary-subtle);
+  }
+
+  .subtle.hover {
+    background: var(--tf-primary-subtle-hover);
+  }
+
+  .subtle.active {
+    background: var(--tf-primary-subtle-active);
+  }
+
+  .border {
+    border-color: var(--tf-primary-border);
+  }
+
+  .link {
+    padding-inline: 0;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

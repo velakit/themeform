@@ -1,0 +1,38 @@
+---
+title: Roles
+description: What each token is for, on real components.
+---
+
+import RoleSwatches from '../../../components/specimens/RoleSwatches.astro';
+
+Use roles in components, not scale steps. A role can point at a different step in each mode, so the same CSS works in both.
+
+<RoleSwatches />
+
+## Color families
+
+Every color you supply gets the same roles.
+
+| Role                                    | Use it for                                                                  |
+| --------------------------------------- | --------------------------------------------------------------------------- |
+| `solid`                                 | The main fill. Always your exact color                                      |
+| `solidHover`, `solidActive`             | The fill when hovered and pressed                                           |
+| `onSolid`                               | Text and icons on any of the three fills                                    |
+| `outline`                               | The edge of a solid fill. Transparent unless the fill blends into a surface |
+| `subtle`, `subtleHover`, `subtleActive` | Quiet buttons, badges and selected rows                                     |
+| `text`                                  | Links and colored text, on any surface or on the subtle fills               |
+| `border`                                | A colored outline that must be seen                                         |
+
+`neutral` is the exception to the exact-color rule. Its solid is near-black in light mode and near-white in dark mode, because one fixed gray would disappear in one of them.
+
+## Text and borders
+
+These belong to the theme, not to a family. Backgrounds are on the [Surfaces](/colors/surfaces/) page.
+
+| Token             | Use it for                               |
+| ----------------- | ---------------------------------------- |
+| `content.default` | Main text                                |
+| `content.muted`   | Supporting text and placeholders         |
+| `border.default`  | Dividers. Decorative, so it can be faint |
+| `border.control`  | Inputs and other controls                |
+| `ring`            | The focus ring                           |

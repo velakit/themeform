@@ -1,0 +1,34 @@
+---
+title: Surfaces
+description: The four backgrounds of a theme, and how much of your brand they carry.
+---
+
+import SurfaceLevels from '../../../components/specimens/SurfaceLevels.astro';
+import { SITE_BRAND } from '../../../lib/site-theme';
+
+Surfaces come first. Themeform measures every other color against them, so text that passes on the page also passes on a card.
+
+| Token             | Use it for                     |
+| ----------------- | ------------------------------ |
+| `surface.canvas`  | The page                       |
+| `surface.raised`  | Cards                          |
+| `surface.overlay` | Menus and dialogs              |
+| `surface.muted`   | Recessed or low-emphasis areas |
+
+## Choose how much brand shows
+
+`appearance` sets the tint. It also tints the neutral text and borders.
+
+```ts
+createDesignSystem({ brand: { primary: '#12c46b' }, appearance: 'expressive' });
+```
+
+<SurfaceLevels primary={SITE_BRAND} />
+
+- `neutral` is pure gray. The brand appears only where you use it.
+- `balanced` is the default. The page is slightly tinted, and light cards stay white.
+- `expressive` tints every surface, cards included. This site uses it.
+
+The tint takes its hue from `brand.neutral`, or from `brand.primary` when you do not set one. A surface is never more colorful than that color, so a gray or black brand gives gray surfaces in every setting.
+
+To set exact values instead, [use your own backgrounds](/adapt/backgrounds/).

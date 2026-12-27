@@ -1,0 +1,33 @@
+---
+title: Contrast
+description: What Themeform promises, and what it does not.
+---
+
+import Labels from '../../../components/specimens/Labels.astro';
+
+Themeform measures contrast on the final hex values with the WCAG 2.2 formula. Generated values always meet these minimums:
+
+| Pairing                                                        | Minimum |
+| -------------------------------------------------------------- | ------- |
+| Default and muted text on every surface and subtle fill        | 4.5:1   |
+| A family's `text` on every surface and on its own subtle fills | 4.5:1   |
+| `onSolid` on the solid fill, hovered and pressed               | 4.5:1   |
+| `border.control`, `ring` and family borders on every surface   | 3:1     |
+
+`system.contrast` lists every one of these pairings with its ratio.
+
+## Button text follows the fill
+
+The fill never changes, so the text does. White is used when it reaches 4.5:1, otherwise a dark color.
+
+<Labels colors={['#2563eb', '#6366f1', '#ef4444', '#facc15', '#ffaccb', '#12c46b']} />
+
+This can surprise: `#6366f1` gets dark text, because white reaches only 4.46:1. You can [keep white](/adapt/button-text/) and accept the reported failure.
+
+## Not covered
+
+- Pairings you make yourself, such as muted text on a solid fill.
+- Transparency, blur and text over images.
+- Color-vision deficiency. When your brand and danger colors look alike, Themeform warns you and changes neither.
+
+Passing contrast does not make an application accessible. It removes one common failure.
