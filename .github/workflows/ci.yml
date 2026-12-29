@@ -54,6 +54,9 @@ jobs:
       - name: Build and type-check the shadcn demo
         run: bun run --filter shadcn-demo build && bun run --filter shadcn-demo check-types
 
+      - name: Build and type-check the Spartan demo
+        run: bun run --filter spartan-demo build && bun run --filter spartan-demo check-types
+
       - name: Smoke-test with Node.js
         run: node verification/runtime-smoke.mjs
         working-directory: packages/themeform

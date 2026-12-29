@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "preserve",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": [],
+    "strict": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "paths": {
+      "@nova/*": ["./src/kits/nova/*/src/index.ts"],
+      "@luma/*": ["./src/kits/luma/*/src/index.ts"]
+    }
+  },
+  "angularCompilerOptions": { "strictTemplates": true },
+  "include": ["src"]
+}

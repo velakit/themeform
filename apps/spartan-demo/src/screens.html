@@ -1,0 +1,174 @@
+<!-- Everyday screens built from unmodified Spartan components. Both styles share this template. -->
+<div class="flex flex-col gap-5 p-5">
+  <div class="flex flex-wrap gap-2">
+    <button hlmBtn>Send invite</button>
+    <button hlmBtn variant="secondary">Save draft</button>
+    <button hlmBtn variant="outline">Preview</button>
+    <button hlmBtn variant="ghost">Cancel</button>
+    <button hlmBtn variant="destructive"><ng-icon name="lucideTrash2" /> Delete</button>
+    <button hlmBtn variant="link">Read the guide</button>
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    <span hlmBadge>New</span>
+    <span hlmBadge variant="secondary">Draft</span>
+    <span hlmBadge variant="outline">Private</span>
+    <span hlmBadge variant="destructive">Overdue</span>
+    <span class="rounded-md bg-success px-2 py-0.5 text-xs text-success-foreground">Paid</span>
+    <span class="rounded-md bg-warning px-2 py-0.5 text-xs text-warning-foreground">Expiring</span>
+    <span class="rounded-md bg-info px-2 py-0.5 text-xs text-info-foreground">Beta</span>
+    <span class="text-sm text-primary-text underline underline-offset-4">
+      Link with primary-text
+    </span>
+  </div>
+
+  <section hlmCard>
+    <div hlmCardHeader>
+      <h2 hlmCardTitle>Invite a teammate</h2>
+      <p hlmCardDescription>They get an email with a link that lasts seven days.</p>
+    </div>
+    <div hlmCardContent class="flex flex-col gap-4">
+      <div hlmField>
+        <label hlmFieldLabel for="email">Email</label>
+        <input hlmInput id="email" type="email" placeholder="name@example.com" />
+        <p hlmFieldDescription>Use a work address.</p>
+      </div>
+      <div hlmField forceInvalid>
+        <label hlmFieldLabel for="team">Team</label>
+        <input hlmInput id="team" forceInvalid value="Desgin" />
+        <hlm-field-error forceShow>No team has that name.</hlm-field-error>
+      </div>
+      <div hlmField>
+        <label hlmFieldLabel for="role">Role</label>
+        <hlm-native-select selectId="role" value="editor">
+          <option hlmNativeSelectOption value="owner">Owner</option>
+          <option hlmNativeSelectOption value="editor">Editor</option>
+          <option hlmNativeSelectOption value="viewer">Viewer</option>
+        </hlm-native-select>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-sm">
+        <span class="flex items-center gap-2">
+          <hlm-checkbox checked aria-label="Notify them" /> Notify them
+        </span>
+        <span class="flex items-center gap-2">
+          <hlm-checkbox aria-label="Make admin" /> Make admin
+        </span>
+        <span class="flex items-center gap-2">
+          <hlm-switch checked aria-label="Two-factor" /> Two-factor
+        </span>
+        <span class="flex items-center gap-2"><hlm-switch aria-label="Guests" /> Guests</span>
+      </div>
+      <hlm-radio-group value="week" aria-label="Link lifetime" class="flex gap-6 text-sm">
+        <span class="flex items-center gap-2">
+          <hlm-radio value="week" aria-label="7 days">
+            <hlm-radio-indicator indicator />
+          </hlm-radio>
+          7 days
+        </span>
+        <span class="flex items-center gap-2">
+          <hlm-radio value="month" aria-label="30 days">
+            <hlm-radio-indicator indicator />
+          </hlm-radio>
+          30 days
+        </span>
+      </hlm-radio-group>
+      <hlm-slider aria-label="Seats" [value]="[40]" />
+      <hlm-progress aria-label="Storage" [value]="65"><hlm-progress-indicator /></hlm-progress>
+    </div>
+    <div hlmCardFooter class="flex gap-2">
+      <button hlmBtn>Send</button>
+      <button hlmBtn variant="destructive">Discard</button>
+    </div>
+  </section>
+
+  <div hlmTabs tab="members">
+    <div hlmTabsList aria-label="Workspace">
+      <button hlmTabsTrigger="members">Members</button>
+      <button hlmTabsTrigger="billing">Billing</button>
+      <button hlmTabsTrigger="audit">Audit log</button>
+    </div>
+    <div hlmTabsContent="members">
+      <div hlmTableContainer>
+        <table hlmTable>
+          <thead hlmTHead>
+            <tr hlmTr>
+              <th hlmTh>Name</th>
+              <th hlmTh>Role</th>
+              <th hlmTh>Status</th>
+              <th hlmTh><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody hlmTBody>
+            @for (member of members; track member.name) {
+            <tr hlmTr [attr.data-state]="$first ? 'selected' : null">
+              <td hlmTd>{{ member.name }}</td>
+              <td hlmTd class="text-muted-foreground">{{ member.role }}</td>
+              <td hlmTd>
+                <span
+                  hlmBadge
+                  [variant]="member.status === 'Suspended' ? 'destructive' : 'secondary'"
+                >
+                  {{ member.status }}
+                </span>
+              </td>
+              <td hlmTd class="text-right">
+                <button
+                  hlmBtn
+                  variant="ghost"
+                  size="icon"
+                  [hlmDropdownMenuTrigger]="menu"
+                  align="end"
+                  [attr.aria-label]="'Edit ' + member.name"
+                >
+                  <ng-icon name="lucideEllipsis" />
+                </button>
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div hlmTabsContent="billing" class="text-sm">Next invoice: 12 January.</div>
+    <div hlmTabsContent="audit" class="text-sm">No events yet.</div>
+  </div>
+
+  <div hlmAlert variant="destructive">
+    <ng-icon name="lucideCircleAlert" />
+    <h3 hlmAlertTitle>Payment failed</h3>
+    <p hlmAlertDescription>Update your card before 12 January to keep access.</p>
+  </div>
+
+  <div class="flex gap-3">
+    <div class="flex h-24 flex-1 items-end gap-2" aria-hidden="true">
+      @for (height of bars; track height) {
+      <div
+        class="flex-1 rounded-t"
+        [style.height.%]="height"
+        [style.background]="'var(--chart-' + ($index + 1) + ')'"
+      ></div>
+      }
+    </div>
+    <div
+      class="flex w-48 flex-col gap-1 rounded-lg border border-sidebar-border bg-sidebar p-2 text-sm text-sidebar-foreground"
+    >
+      <span class="rounded-md bg-sidebar-primary px-2 py-1 text-sidebar-primary-foreground">
+        Workspace
+      </span>
+      <span class="rounded-md bg-sidebar-accent px-2 py-1 text-sidebar-accent-foreground">
+        Members
+      </span>
+      <span class="px-2 py-1">Billing</span>
+    </div>
+  </div>
+</div>
+
+<ng-template #menu>
+  <hlm-dropdown-menu>
+    <button hlmDropdownMenuItem>
+      Change role <hlm-dropdown-menu-shortcut>R</hlm-dropdown-menu-shortcut>
+    </button>
+    <button hlmDropdownMenuItem>Copy email</button>
+    <hlm-dropdown-menu-separator />
+    <button hlmDropdownMenuItem variant="destructive">Remove</button>
+  </hlm-dropdown-menu>
+</ng-template>

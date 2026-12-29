@@ -1,0 +1,90 @@
+<main class="min-h-screen bg-neutral-100 p-5 text-neutral-900">
+  <h1 class="text-xl font-semibold">Themeform on Spartan</h1>
+  <p class="mt-1 max-w-3xl text-sm text-neutral-700">
+    Unmodified components from the Spartan command line. Only the CSS variables change.
+  </p>
+  <div class="my-4 flex flex-wrap items-end gap-4">
+    @for (choice of choices(); track choice.key) {
+    <fieldset class="flex flex-col gap-1">
+      <legend class="mb-1 text-xs font-medium text-neutral-600">{{ choice.label }}</legend>
+      <div class="flex rounded-md border border-neutral-400 bg-white p-0.5">
+        @for (option of choice.options; track option[0]) {
+        <button
+          type="button"
+          [attr.aria-pressed]="settings()[choice.key] === option[0]"
+          (click)="choose(choice.key, option[0])"
+          class="rounded px-2.5 py-1 text-sm text-neutral-700 aria-pressed:bg-neutral-900 aria-pressed:text-white"
+        >
+          {{ option[1] }}
+        </button>
+        }
+      </div>
+    </fieldset>
+    } @if (settings().theme === 'themeform') {
+    <div class="flex flex-col gap-1">
+      <span class="text-xs font-medium text-neutral-600">Brand color</span>
+      <div class="flex h-[34px] items-center gap-1.5">
+        @for (color of colors; track color) {
+        <button
+          type="button"
+          [attr.aria-label]="color"
+          [attr.aria-pressed]="color === settings().color"
+          (click)="set({ color })"
+          [style.background]="color"
+          class="size-7 rounded-full border border-neutral-500 aria-pressed:outline-2 aria-pressed:outline-offset-2 aria-pressed:outline-neutral-900"
+        ></button>
+        }
+        <input
+          #custom
+          type="color"
+          aria-label="Custom brand color"
+          [value]="settings().color"
+          (input)="set({ color: custom.value })"
+          class="h-8 w-11"
+        />
+      </div>
+    </div>
+    }
+  </div>
+  <details class="mb-4 rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm">
+    <summary data-summary class="cursor-pointer">
+      <strong>{{ fixable() }}</strong> pairings below WCAG AA, plus {{ failing().length - fixable()
+      }} caused by the components themselves
+    </summary>
+    <table class="mt-2 w-full text-left text-xs">
+      <thead>
+        <tr>
+          <th class="py-1 pr-3">Component</th>
+          <th class="pr-3">Mode</th>
+          <th class="pr-3">Foreground</th>
+          <th class="pr-3">Background</th>
+          <th class="pr-3">Ratio</th>
+          <th class="pr-3">Needs</th>
+          <th><span class="sr-only">Cause</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (check of failing(); track check.mode + check.id) {
+        <tr class="border-t border-neutral-200">
+          <td class="py-1 pr-3">{{ check.id }}</td>
+          <td class="pr-3">{{ check.mode }}</td>
+          <td class="pr-3 font-mono">{{ check.foreground }}</td>
+          <td class="pr-3 font-mono">{{ check.background }}</td>
+          <td class="pr-3">{{ floor(check.ratio) }}</td>
+          <td class="pr-3">{{ check.minimum }}</td>
+          <td>{{ check.faded ? 'component limit' : '' }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </details>
+  <div class="grid gap-4 xl:grid-cols-2">
+    @for (mode of modes; track mode.name) {
+    <iframe
+      [title]="mode.name + ' mode'"
+      [src]="mode.url"
+      class="h-[1240px] w-full rounded-lg border border-neutral-300"
+    ></iframe>
+    }
+  </div>
+</main>

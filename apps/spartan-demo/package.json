@@ -1,0 +1,37 @@
+{
+  "name": "spartan-demo",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "theme": "bun scripts/theme.ts",
+    "dev": "bun run theme && ng serve --port 4300",
+    "build": "bun run theme && ng build",
+    "check-types": "ngc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@angular/cdk": "22.0.0",
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@ng-icons/core": "^33.0.0",
+    "@ng-icons/lucide": "^33.0.0",
+    "@spartan-ng/brain": "^1.11.3",
+    "@velakit/themeform": "workspace:*",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.5.0"
+  }
+}

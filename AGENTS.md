@@ -21,7 +21,7 @@ If documents conflict, report it and propose an amendment. Do not change the con
 ## Constraints
 
 - One publishable package (`packages/themeform`), one Starlight app (`apps/docs`) and one private demo app per UI kit in a Bun workspace.
-- CSS variables only. Never edit, or ask users to edit, a UI kit's components. Do not edit `apps/shadcn-demo/src/kits`: it comes from the shadcn CLI.
+- CSS variables only. Never edit, or ask users to edit, a UI kit's components. Do not edit `src/kits` in the demo apps: it comes from the shadcn and Spartan CLIs.
 - Zero runtime dependencies. No Node built-ins, I/O or global state in the library; only `src/cli` may use Node.
 - `domain/` is pure and imports nothing outside itself. Adapters never compute colors.
 - Never change a supplied brand color. Report a conflict instead.
