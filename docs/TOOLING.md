@@ -5,8 +5,9 @@ Mirrors [reqmeta](https://github.com/velakit/reqmeta) and [Querykeep](https://gi
 ## Workspace
 
 - Root `themeform-workspace` (private), workspaces `apps/*` and `packages/*`, Bun pinned via `packageManager`, committed `bun.lock`.
-- `packages/themeform`: ESM, `tsc` build to `dist`, no runtime dependencies, Node `>=22`.
-  - `tsconfig.json` — emit build, no ambient types and no DOM.
+- `packages/themeform`: ESM, `tsc` build to `dist`, no runtime dependencies, Node `>=22.18`.
+  - `tsconfig.json` — emit build, no ambient types and no DOM. Leaves out `src/cli`.
+  - `tsconfig.cli.json` — emits `src/cli`, with Node types.
   - `tsconfig.check.json` — strict check of `src` and `test`.
   - `tsconfig.dom.json` — checks `verification/` against the built declarations.
 - ESLint, Prettier and a Lefthook pre-commit hook. `docs/research` is excluded from formatting: those reports are kept as written.
@@ -17,6 +18,6 @@ Mirrors [reqmeta](https://github.com/velakit/reqmeta) and [Querykeep](https://gi
 
 ## GitHub Actions
 
-- `ci.yml` — pull requests and `main`: build, format, lint, types, tests, docs build, Node and Bun smoke, DOM type check, package contents.
+- `ci.yml` — pull requests and `main`: build, format, lint, types, tests, docs build, Node and Bun smoke, installed command, DOM type check, package contents.
 - `pages.yml` — `main` and manual: deploys the docs. Requires the Pages source to be set to GitHub Actions.
 - `publish.yml` — on a published GitHub release: the tag must equal `v<version>`, full verification, then `npm stage publish` through trusted publishing. A maintainer approves the staged version on npmjs.com. npm accepts a trusted publisher only for an existing package, so the first version is published by hand.

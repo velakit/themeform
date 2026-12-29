@@ -9,7 +9,8 @@ Bun test is the primary suite. Random colors come from a seeded generator, so a 
 | Config    | Every rejection names its option and throws `TypeError`                                                                                                                                                                      |
 | CSS       | Both modes declare the same tokens, every reference resolves in its own block, prefix handling                                                                                                                               |
 | shadcn/ui | Known stock failures reproduced, every style over difficult and random brands with an exact list of allowed failures, every variable declared and mapped                                                                     |
-| Packaging | Export list, Node and Bun smoke from the built output, declarations checked without Node types, `npm pack --dry-run`                                                                                                         |
+| Command   | Every rejection and exit code, drift, reformatting, CRLF, foreign files, links, `init` choices, preview without requests, generated CSS unchanged by Prettier                                                                |
+| Packaging | The packed package installed offline and run in ES module, CommonJS and untyped projects. Export list, Node and Bun smoke from the built output, declarations checked without Node types, `npm pack --dry-run`               |
 
 `apps/shadcn-demo` renders real components. Comparing its rendered colors with the checker is a manual step in Chrome.
 

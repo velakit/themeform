@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { type DesignSystemConfig, createDesignSystem } from '../src/index.js';
+import { type DesignSystemConfig, createDesignSystem, defineDesignSystem } from '../src/index.js';
 
 const primary = '#2563eb';
 
@@ -38,5 +38,12 @@ describe('config', () => {
       warning: '#ffcc00',
       'deep-ocean': '#0891b2',
     });
+  });
+
+  it('ignores the outputs of a project configuration', () => {
+    const brand = { primary: '#2563eb' };
+    const config = defineDesignSystem({ brand, outputs: [{ format: 'css', path: 'a.css' }] });
+
+    expect(createDesignSystem(config)).toEqual(createDesignSystem({ brand }));
   });
 });

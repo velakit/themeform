@@ -22,7 +22,7 @@ If documents conflict, report it and propose an amendment. Do not change the con
 
 - One publishable package (`packages/themeform`), one Starlight app (`apps/docs`) and one private demo app per UI kit in a Bun workspace.
 - CSS variables only. Never edit, or ask users to edit, a UI kit's components. Do not edit `apps/shadcn-demo/src/kits`: it comes from the shadcn CLI.
-- Zero runtime dependencies. No Node built-ins, I/O or global state in the library.
+- Zero runtime dependencies. No Node built-ins, I/O or global state in the library; only `src/cli` may use Node.
 - `domain/` is pure and imports nothing outside itself. Adapters never compute colors.
 - Never change a supplied brand color. Report a conflict instead.
 - Measure contrast on final hex values. Never claim a pairing that no test covers.
@@ -33,5 +33,5 @@ If documents conflict, report it and propose an amendment. Do not change the con
 
 1. Update the contract and its tests before the behaviour.
 2. Keep docs in sync with the tested API. Mark anything unimplemented as planned.
-3. Before each commit run: `bun run fmt:check`, `bun run lint`, `bun run check-types`, `bun run test`, `bun run build`, both runtime smoke tests and the DOM type check. Report real results only.
+3. Before each commit run: `bun run fmt:check`, `bun run lint`, `bun run check-types`, `bun run test`, `bun run build`, both runtime smoke tests, `node verification/cli-smoke.mjs` and the DOM type check. Report real results only.
 4. Keep commits scoped to one concern.

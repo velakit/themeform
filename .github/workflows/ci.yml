@@ -62,6 +62,10 @@ jobs:
         run: bun verification/runtime-smoke.mjs
         working-directory: packages/themeform
 
+      - name: Smoke-test the installed command
+        run: node verification/cli-smoke.mjs
+        working-directory: packages/themeform
+
       - name: Check browser-only types
         run: bunx tsc -p tsconfig.dom.json --pretty false --noEmit
         working-directory: packages/themeform

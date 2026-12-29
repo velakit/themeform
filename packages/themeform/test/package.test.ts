@@ -4,7 +4,12 @@ describe('package entry', () => {
   it('exports only the intended runtime values', async () => {
     const entry: object = await import('../src/index.js');
 
-    expect(Object.keys(entry).toSorted()).toEqual(['createDesignSystem', 'toCss', 'toTailwind']);
+    expect(Object.keys(entry).toSorted()).toEqual([
+      'createDesignSystem',
+      'defineDesignSystem',
+      'toCss',
+      'toTailwind',
+    ]);
   });
 
   it('exports only the intended shadcn values', async () => {

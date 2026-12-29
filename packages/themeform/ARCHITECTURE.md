@@ -26,9 +26,12 @@ flowchart TD
 - `adapters/` — serializers from a `DesignSystem` to a target format. They import from `domain/` only and MUST NOT compute colors.
 - `domain/kits/` — what a UI kit's variables mean in Themeform's terms, and the pairings its components render.
 - `app/check-shadcn.ts` — measures any theme against those pairings.
+- `app/project-config.ts` — types of `themeform.config.ts`.
 - `index.ts` and `shadcn.ts` — intentional exports only, one entry point per UI kit. Consumers never deep-import.
 
-The library has no runtime dependencies and uses no Node built-ins, so it runs at build time, on a server and in a browser. The command-line interface will be a separate layer that is allowed to touch the file system.
+The library has no runtime dependencies and uses no Node built-ins, so it runs at build time, on a server and in a browser. The command line is the exception: `src/cli/` may use Node, is compiled with its own `tsconfig.cli.json`, and is never exported.
+
+`src/cli/`: `run` (arguments, commands, exit codes), `load-config`, `project` (configuration to file contents), `files` (compare and write), `init`, `preview`. Only `load-config`, `files`, `init` and `run` touch the outside world.
 
 ## Why solve steps against surfaces
 

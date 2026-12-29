@@ -157,7 +157,9 @@ describe('toShadcn', () => {
   });
 
   it('rejects options it does not know', () => {
-    expect(() => toShadcn(system, { style: 'base-luma' as ShadcnStyle })).toThrow('without base-');
+    expect(() => toShadcn(system, { style: 'base-luma' as ShadcnStyle })).toThrow(
+      'without its base-',
+    );
     expect(() => shadcnValues(system, { primary: 'readble' as 'readable' })).toThrow(
       "primary must be 'exact' or 'readable'",
     );

@@ -204,7 +204,8 @@ export function resolveConfig(config: unknown): ResolvedConfig {
     fail('config must be an object');
   }
 
-  rejectUnknown(config, ['brand', 'colors', 'appearance', 'surfaces'], '');
+  // `outputs` belongs to the command line. Allowed, so one file can serve both.
+  rejectUnknown(config, ['brand', 'colors', 'appearance', 'surfaces', 'outputs'], '');
 
   const appearance = (config.appearance ?? 'balanced') as Appearance;
 

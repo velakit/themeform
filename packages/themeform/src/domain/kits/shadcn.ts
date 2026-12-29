@@ -20,7 +20,7 @@ export type ShadcnStyle = (typeof SHADCN_STYLES)[number] | 'new-york';
 
 export interface ShadcnOptions {
   /**
-   * The style in your `components.json`, without its `base-` or `radix-` part. `luma`, `rhea` and
+   * The style in your `components.json`, without its `base-`, `radix-`, `aria-` or `sdk-` prefix. `luma`, `rhea` and
    * `new-york` use some variables differently; the others share one theme.
    */
   readonly style?: ShadcnStyle;
@@ -36,7 +36,7 @@ export function assertStyle(style: ShadcnStyle | undefined): void {
 
   if (!known.includes(style)) {
     throw new TypeError(
-      `themeform: style must be one of ${SHADCN_STYLES.join(', ')}, new-york, without base- or radix-`,
+      `themeform: style must be one of ${SHADCN_STYLES.join(', ')}, new-york, without its base-, radix-, aria- or sdk- prefix`,
     );
   }
 }

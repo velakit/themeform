@@ -76,3 +76,17 @@ Normative behaviour for Themeform. MUST describes acceptance behaviour. Changes 
   - `new-york`, dark mode: the delete button, delete badge and delete bubble. One `--destructive` is both red text and the background of white text.
 - With the exact brand color, any other failure MUST involve `primary`.
 - Surfaces set by the user are outside this promise. `checkShadcn` reports what they cause.
+
+## 10. Command line
+
+- Commands: `init [color]`, `generate`, `check` and `preview`. Unknown commands, options and arguments MUST fail.
+- The configuration is the default export of `themeform.config.ts`, `.mts`, `.js` or `.mjs` in the current directory, or the file given with `--config`. Parent directories are not searched. The export is an object, or a promise of one.
+- `outputs` lists the files to write, each with a `format` (`css`, `tailwind` or `shadcn`), a `path` ending in `.css` and the options of that format. Paths are relative to the configuration file, and no two may lead to the same file. `createDesignSystem` ignores `outputs`, so an application can use the same object.
+- `generate` validates everything before it writes anything. It creates missing directories, prepares every file before it replaces any, follows links, keeps file permissions, and leaves a file alone when its content is already right.
+- Generated files start with a header that says so, without a date or version. `generate` MUST NOT replace a file that does not start with that header unless `--force` is given.
+- `check` never writes. It fails when an output is missing or differs from what `generate` would write. Line endings are ignored. A file that differs only in white space is reported as reformatted.
+- `generate` and `check` report every contrast problem. A problem fails `check` only with `--strict`, because an exact brand color can make one unavoidable. `faded` pairings are not counted.
+- `init` writes a configuration file and nothing else. It never replaces one. It reads `components.json` and `package.json` to choose the format and never asks questions.
+- `preview` writes one self-contained HTML file that makes no network requests, and follows the same rule about files it did not write. It opens only with `--open`.
+- Exit codes: 0 for success, 1 when `check` finds a problem, 2 for wrong usage, an invalid configuration or a file that cannot be read or written.
+- Results go to standard output, errors and warnings to standard error.
