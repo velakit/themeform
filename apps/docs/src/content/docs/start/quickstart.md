@@ -32,7 +32,7 @@ npx themeform generate
 }
 ```
 
-Using [shadcn/ui](/kits/shadcn/) or [Tailwind CSS](/kits/tailwind/)? `init` finds them and picks the right output.
+Using [shadcn/ui](/kits/shadcn/), [Spartan](/kits/spartan/) or [Tailwind CSS](/kits/tailwind/)? `init` finds them and picks the right output.
 
 ## Add more colors
 

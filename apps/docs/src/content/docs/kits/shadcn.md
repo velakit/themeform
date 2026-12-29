@@ -93,7 +93,7 @@ On shadcn's own default theme it reports, among others, the light delete button 
 Themeform changes variables only, so a few pairs stay below the minimum.
 
 - **Faded by the component.** Some placeholders are drawn at 50% opacity, and so is the soft halo around a focused field. The checker marks these `faded`: the color itself passes. Focus stays visible in most components, because the border also changes color.
-- **`luma` and `rhea`.** A switch that is off is faint, at about 2:1 against the page. The same variable fills whole text fields, and a stronger value would hurt the text in them.
+- **`luma` and `rhea`.** Switches that are off, and empty checkboxes and radio buttons, are faint: about 2:1 against the page. The same variable fills whole text fields, and a stronger value would hurt the text in them.
 - **`new-york`, dark mode.** One red is both text and the background of white text. The delete button can be slightly short (4.26:1), a hovered delete bubble reaches 3.9:1, and a delete badge that is a link drops to 2.4:1 when hovered.
 
 These numbers are for the default surfaces. If you [set your own](/adapt/backgrounds/), run the checker.

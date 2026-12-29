@@ -29,6 +29,7 @@ It takes every option of [`createDesignSystem`](/reference/api/), plus `outputs`
 | `'css'`      | [CSS variables](/reference/css/)           | `prefix`                     |
 | `'tailwind'` | Variables and [utilities](/kits/tailwind/) | `prefix`                     |
 | `'shadcn'`   | A [shadcn/ui theme](/kits/shadcn/)         | `prefix`, `style`, `primary` |
+| `'spartan'`  | A [Spartan theme](/kits/spartan/)          | `prefix`, `style`, `primary` |
 
 Each output has a `path` that ends in `.css`, relative to the configuration file.
 
@@ -38,7 +39,7 @@ Node.js runs this file directly. When you import your own files into it, include
 
 ## `themeform init [color]`
 
-Writes a configuration file. It finds shadcn/ui and Tailwind CSS in your project and picks the output for you. It changes nothing else.
+Writes a configuration file. It finds shadcn/ui, Spartan and Tailwind CSS in your project and picks the output for you. It changes nothing else.
 
 ```sh
 npx themeform init "#2563eb"

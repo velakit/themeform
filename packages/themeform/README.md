@@ -23,7 +23,7 @@ const css = toCss(system); // --tf-primary-solid, --tf-surface-canvas, …
 - **Your color stays yours.** The main fill is the exact color you supply, in both modes. The text on it adapts.
 - **Contrast is measured, not assumed.** Text reaches WCAG 2.2 AA (4.5:1), and control borders and focus rings reach 3:1, on every surface in the theme.
 - **Works with your backgrounds.** Pass your own surfaces and every step is solved against them.
-- **Speaks shadcn/ui.** `@velakit/themeform/shadcn` writes a complete theme as CSS variables, and checks any theme against the color pairs the components really render.
+- **Speaks shadcn/ui and Spartan.** `@velakit/themeform/shadcn` and `@velakit/themeform/spartan` write a complete theme as CSS variables, and check any theme against the color pairs the components really render.
 - **A command line for CI.** `themeform generate` writes the files, `themeform check` fails when they are out of date, `themeform preview` shows the theme.
 - **Zero runtime dependencies.** The library runs at build time, on a server or in a browser. The command needs Node.js 22.18.
 

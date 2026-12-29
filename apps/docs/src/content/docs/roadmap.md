@@ -8,7 +8,7 @@ description: What works today and what comes next.
 | Engine and plain CSS     | Done    |
 | shadcn output, checker   | Done    |
 | Command line and preview | Done    |
-| Spartan output           | Planned |
+| Spartan output           | Done    |
 | First npm release        | Planned |
 
 Later: transparent surfaces, wide-gamut colors, more UI kits, typography and spacing.

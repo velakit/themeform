@@ -61,6 +61,7 @@ export default defineConfig({
           label: 'UI kits',
           items: [
             { label: 'shadcn/ui', slug: 'kits/shadcn' },
+            { label: 'Spartan', slug: 'kits/spartan' },
             { label: 'Tailwind CSS', slug: 'kits/tailwind' },
           ],
         },

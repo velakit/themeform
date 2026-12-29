@@ -64,6 +64,10 @@ From `@velakit/themeform/shadcn`. Returns one result per color pair and mode:
 
 Without `style`, it checks every current style at once.
 
+## `toSpartan`, `spartanValues`, `checkSpartan`
+
+From `@velakit/themeform/spartan`. The same three functions for [Spartan](/kits/spartan/), with the same options and results. `style` is `nova`, `vega`, `lyra`, `maia`, `mira` or `luma`.
+
 ## `defineDesignSystem(config)`
 
 Returns its argument. It gives [`themeform.config.ts`](/reference/cli/) types and completion.
