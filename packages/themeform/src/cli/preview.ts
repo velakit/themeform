@@ -38,7 +38,7 @@ function family(system: DesignSystem, mode: Mode, name: string): string {
 
 /** The kit's variables, which are not always Themeform's roles. */
 function kitVariables({ path, kit }: OutputPlan, mode: Mode): string {
-  const items = Object.entries(kit?.[mode] ?? {})
+  const items = Object.entries(kit?.values[mode] ?? {})
     .map(
       ([name, hex]) =>
         `<li><i style="background:${hex}"></i>${escape(name)} <code>${hex}</code></li>`,
@@ -48,7 +48,7 @@ function kitVariables({ path, kit }: OutputPlan, mode: Mode): string {
   return (
     items &&
     `<section class="family">
-<h3>shadcn/ui variables <code>${escape(basename(path))}</code></h3>
+<h3>${kit?.name} variables <code>${escape(basename(path))}</code></h3>
 <ul class="kit">${items}</ul>
 </section>`
   );
@@ -84,7 +84,7 @@ function report({ system, outputs }: Project): string {
     ...outputs.flatMap((output) =>
       output.failing.map((check) => ({
         ...check,
-        where: `shadcn/ui ${check.id}`,
+        where: `${output.kit?.name} ${check.id}`,
       })),
     ),
   ].map(
@@ -102,7 +102,7 @@ function report({ system, outputs }: Project): string {
   const faded =
     count === 0
       ? ''
-      : `<p>${count} more fall short only because shadcn/ui fades the color itself.</p>`;
+      : `<p>${count} ${rows.length > 0 ? 'more pairs' : 'pairs'} fall short only because a component fades the color itself.</p>`;
   const table =
     rows.length === 0
       ? '<p>The theme causes no color pair below WCAG AA.</p>'

@@ -5,11 +5,15 @@ import { join, posix } from 'node:path';
 import type { OutputConfig } from '../app/project-config.js';
 import { normalizeHex } from '../domain/color.js';
 import { SHADCN_STYLES, type ShadcnStyle } from '../domain/kits/shadcn.js';
+import { SPARTAN_STYLES } from '../domain/kits/spartan.js';
 import { CliError, reason } from './errors.js';
 import { CONFIG_NAMES } from './load-config.js';
 
 const EXAMPLE = '#2563eb';
 const DOCS = 'https://velakit.github.io/themeform';
+
+const NO_STYLE =
+  'components.json names no style that Themeform knows. Add `style` to the output, or checks cover every style at once.\n';
 
 type Json = Record<string, unknown>;
 
@@ -44,10 +48,21 @@ interface Start {
 function chooseOutput(cwd: string, manifest: Json): Start {
   const components = readJson(join(cwd, 'components.json'));
   const fallback = existsSync(join(cwd, 'src')) ? 'src/theme.css' : 'theme.css';
-  const tailwind = String(
-    { ...record(manifest.dependencies), ...record(manifest.devDependencies) }.tailwindcss ?? '',
-  );
+  const packages = { ...record(manifest.dependencies), ...record(manifest.devDependencies) };
+  const tailwind = String(packages.tailwindcss ?? '');
   const hasOldTailwind = /^\D*[1-3](?:\.|$)/.test(tailwind);
+
+  // Spartan has a components.json too, with different contents.
+  if (('@spartan-ng/brain' in packages || '@spartan-ng/cli' in packages) && !hasOldTailwind) {
+    // The Spartan CLI reads a missing style as vega.
+    const named = components && (components.style ?? 'vega');
+    const style = SPARTAN_STYLES.find((name) => name === named);
+
+    return {
+      output: { format: 'spartan', path: fallback, ...(style && { style }) },
+      next: `${style ? '' : NO_STYLE}Load ${fallback} after your global styles: ${DOCS}/kits/spartan/`,
+    };
+  }
 
   if (components && !hasOldTailwind) {
     const css = record(components.tailwind).css;
@@ -60,7 +75,7 @@ function chooseOutput(cwd: string, manifest: Json): Start {
 
     return {
       output: { format: 'shadcn', path, ...(style && { style }) },
-      next: `Load ${path} after ${globals ?? 'your global styles'}: ${DOCS}/kits/shadcn/`,
+      next: `${style ? '' : NO_STYLE}Load ${path} after ${globals ?? 'your global styles'}: ${DOCS}/kits/shadcn/`,
     };
   }
 

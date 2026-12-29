@@ -2,6 +2,7 @@
 
 import type { CssOptions } from '../adapters/css.js';
 import type { ShadcnOptions } from '../domain/kits/shadcn.js';
+import type { SpartanOptions } from '../domain/kits/spartan.js';
 import type { DesignSystemConfig } from './config.js';
 
 interface OutputFile {
@@ -10,8 +11,10 @@ interface OutputFile {
 }
 
 export type OutputConfig =
-  | (OutputFile & CssOptions & { readonly format: 'css' | 'tailwind' })
-  | (OutputFile & CssOptions & ShadcnOptions & { readonly format: 'shadcn' });
+  | (OutputFile & CssOptions & { readonly format: 'css' })
+  | (OutputFile & CssOptions & { readonly format: 'tailwind' })
+  | (OutputFile & CssOptions & ShadcnOptions & { readonly format: 'shadcn' })
+  | (OutputFile & CssOptions & SpartanOptions & { readonly format: 'spartan' });
 
 export interface ThemeformConfig extends DesignSystemConfig {
   /** The files `themeform generate` writes. */

@@ -132,14 +132,14 @@ function reportContrast({ system, outputs }: Project, io: Io, detailed: boolean)
     io.err(`${severity === 'error' ? bad('contrast') : 'note'}  ${message}`);
   }
 
-  for (const { path, failing, exactPrimary } of outputs) {
+  for (const { path, failing, exactPrimary, kit } of outputs) {
     if (failing.length === 0) {
       continue;
     }
 
     count += failing.length;
     io.err(
-      `${bad('contrast')}  ${relative(io.cwd, path)}: ${plural(failing.length, 'shadcn/ui color pair')} below WCAG AA${detailed ? '' : '. Run "themeform check" for the list'}`,
+      `${bad('contrast')}  ${relative(io.cwd, path)}: ${plural(failing.length, `${kit?.name} color pair`)} below WCAG AA${detailed ? '' : '. Run "themeform check" for the list'}`,
     );
 
     if (detailed) {

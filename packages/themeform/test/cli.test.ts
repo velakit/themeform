@@ -297,9 +297,11 @@ describe('generate and check', () => {
     expect((await it.run('check', '--strict')).code).toBe(1);
   });
 
-  it('passes --strict when nothing is wrong', async () => {
+  it.each(['shadcn', 'spartan'])('passes --strict when nothing is wrong: %s', async (format) => {
     const it = project(
-      config(`outputs: [{ format: 'shadcn', path: 'a.css', style: 'nova', primary: 'readable' }]`),
+      config(
+        `outputs: [{ format: '${format}', path: 'a.css', style: 'nova', primary: 'readable' }]`,
+      ),
     );
 
     await it.run('generate');
@@ -339,6 +341,28 @@ describe('init', () => {
 
     expect(tailwind).toContain("{ format: 'tailwind', path: 'src/theme.css' }");
 
+    const spartan = await start({
+      'package.json': `{ "dependencies": { "@spartan-ng/brain": "^1.11.3" } }`,
+      'components.json': '{ "componentsPath": "libs/ui", "style": "luma" }',
+      'src/styles.css': '',
+    });
+
+    expect(spartan).toContain("{ format: 'spartan', path: 'src/theme.css', style: 'luma' }");
+
+    // Both kits installed, and no style: the Spartan CLI reads that as vega.
+    const both = await start({
+      'package.json': `{ "devDependencies": { "@spartan-ng/cli": "^1.11.3", "shadcn": "^4.0.0", "tailwindcss": "^4.1.0" } }`,
+      'components.json': '{ "componentsPath": "libs/ui" }',
+    });
+
+    expect(both).toContain("{ format: 'spartan', path: 'theme.css', style: 'vega' }");
+
+    const oldSpartan = await start({
+      'package.json': `{ "dependencies": { "@spartan-ng/brain": "^0.0.1", "tailwindcss": "^3.4.0" } }`,
+    });
+
+    expect(oldSpartan).toContain("{ format: 'css', path: 'theme.css' }");
+
     const old = await start({
       'package.json': `{ "dependencies": { "tailwindcss": "^3.4.0" } }`,
       'components.json': '{ "style": "default" }',
@@ -347,6 +371,17 @@ describe('init', () => {
     // Tailwind CSS 3 is not supported, and .mts works in a CommonJS package.
     expect(old).toContain('themeform.config.mts\n');
     expect(old).toContain("{ format: 'css', path: 'theme.css' }");
+  });
+
+  it('says when it cannot tell the style', async () => {
+    for (const manifest of ['{ "dependencies": { "@spartan-ng/brain": "^1.11.3" } }', '{}']) {
+      const { out } = await project({
+        'package.json': manifest,
+        'components.json': '{ "style": "custom" }',
+      }).run('init');
+
+      expect(out).toContain('names no style that Themeform knows');
+    }
   });
 
   it('takes a color, with or without #, and refuses anything else', async () => {
