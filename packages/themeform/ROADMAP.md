@@ -20,9 +20,11 @@ _Acceptance:_ the checker reproduces the known failures of the stock shadcn them
 
 _Acceptance:_ the packed package installs and runs in ES module, CommonJS and untyped projects without other dependencies; no command replaces a file Themeform did not write.
 
-## 4. Spartan output
+## 4. Spartan output — done
 
-Spartan mapping and constraints, proven in its own demo app.
+Spartan output and checker, a `spartan` format in the command line, and an Angular demo app.
+
+_Acceptance:_ a generated theme passes in all six Spartan styles by changing variables only, except for a listed set of limits, and wins over the colors Spartan's generator writes in a real browser.
 
 ## 5. First release
 

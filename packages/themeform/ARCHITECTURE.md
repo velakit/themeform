@@ -23,11 +23,11 @@ flowchart TD
 
 - `domain/` — pure and synchronous: `color` (conversion, WCAG contrast), `surfaces` (foundations), `scale` (targets, path, solver), `family` (roles), `contrast` (measured pairings), `types`. No imports from outside `domain/`.
 - `app/` — `config.ts` (validation and defaults) and `design-system.ts` (`createDesignSystem`).
-- `adapters/` — serializers from a `DesignSystem` to a target format. They import from `domain/` only and MUST NOT compute colors.
+- `adapters/` — serializers from a `DesignSystem` to a target format. They import from `domain/` only and MUST NOT compute colors. `kit.ts` holds what the UI kits share.
 - `domain/kits/` — what a UI kit's variables mean in Themeform's terms, and the pairings its components render.
-- `app/check-shadcn.ts` — measures any theme against those pairings.
+- `app/check-pairings.ts` — measures any theme against a kit's pairings. `check-shadcn.ts` and `check-spartan.ts` bind it to one kit.
 - `app/project-config.ts` — types of `themeform.config.ts`.
-- `index.ts` and `shadcn.ts` — intentional exports only, one entry point per UI kit. Consumers never deep-import.
+- `index.ts`, `shadcn.ts` and `spartan.ts` — intentional exports only, one entry point per UI kit. Consumers never deep-import.
 
 The library has no runtime dependencies and uses no Node built-ins, so it runs at build time, on a server and in a browser. The command line is the exception: `src/cli/` may use Node, is compiled with its own `tsconfig.cli.json`, and is never exported.
 

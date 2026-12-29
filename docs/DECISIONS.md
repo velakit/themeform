@@ -31,7 +31,7 @@
 | 025 | Extra names: `success`, `warning`, `info` with `-foreground`, the most common names in public projects, and `primary-text`                                    | Agreed   |
 | 026 | Light-mode body text is darker (19:1) and dark-mode control borders are 20% stronger, so what kits fade still reads                                           | Agreed   |
 | 027 | A private demo app per UI kit, built from the kit's own unmodified components                                                                                 | Agreed   |
-| 028 | In `luma` and `rhea`, readable text fields win over the outline of a switch that is off                                                                       | Agreed   |
+| 028 | In `luma` and `rhea`, readable text fields win over the fill of empty checkboxes, radio buttons and switches                                                  | Agreed   |
 | 029 | Node.js loads the TypeScript configuration itself, so the package keeps zero dependencies and needs 22.18. `init` writes `.mts` where `.ts` would be CommonJS | Proposed |
 | 030 | Paths in the configuration are relative to it, and parent directories are not searched                                                                        | Proposed |
 | 031 | `generate` refuses to replace a file Themeform did not write. All seven tools tested replace it silently                                                      | Proposed |
@@ -39,7 +39,12 @@
 | 033 | Exit code 1 means a problem found, 2 means the command could not run                                                                                          | Proposed |
 | 034 | `preview` writes a static page. A server would have to be secured, and nobody asked for live editing in a command line                                        | Proposed |
 | 035 | No watch mode or JSON output in the first release                                                                                                             | Proposed |
+| 036 | Spartan shares the shadcn/ui variable map, since the variables and their meanings are the same, but has its own pairings, because its components differ       | Proposed |
+| 037 | Spartan's dark variables are declared for `.dark` and `:root.dark`; its generator writes the stronger selector                                                | Proposed |
+| 038 | In Spartan's `luma`, readable text fields win over the fill of switches and empty checkboxes and the border of radio buttons, as in 028                       | Proposed |
 
 Evidence for 029–035: [cli-conventions.md](research/cli-conventions.md).
+
+Evidence for 036–038: [spartan-output.md](research/spartan-output.md) and [shadcn-pairings.md](research/shadcn-pairings.md).
 
 Evidence for 021–026 and 028: [shadcn-pairings.md](research/shadcn-pairings.md) and [shadcn-output.md](research/shadcn-output.md).
