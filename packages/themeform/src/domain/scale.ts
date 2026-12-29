@@ -14,8 +14,10 @@ export const DEPTH = {
   subtle: 1,
   subtleHover: 2,
   subtleActive: 3,
+  soft: 4,
   border: 5,
   text: 7,
+  textOnTint: 8,
   strong: 9,
   ink: 10,
 } as const satisfies Record<string, Depth>;
@@ -29,7 +31,12 @@ const SUBTLE: Readonly<Record<Mode, readonly [number, number, number]>> = {
   light: [1.1, 1.2, 1.35],
   dark: [1.25, 1.4, 1.6],
 };
-const INK_CONTRAST = 16;
+// Light mode goes darker: UI kits fade body text to 60%, and that must still read.
+const INK_CONTRAST: Readonly<Record<Mode, number>> = { light: 19, dark: 16 };
+// How far text on its own strongest tint sits between plain text and ink. Dark tints need more.
+const TINT_TEXT: Readonly<Record<Mode, number>> = { light: 0.2, dark: 0.6 };
+// Dark mode goes stronger: UI kits fade the track of a switch to 80%, and it must still show.
+const CONTROL: Readonly<Record<Mode, number>> = { light: 1, dark: 1.2 };
 const SEARCH_STEPS = 18;
 // Seed chroma for a brand that lies on the far side of the background and cannot be mixed toward.
 const SEED_CHROMA = 0.1;
@@ -45,9 +52,9 @@ const INK: Readonly<Record<Mode, string>> = { light: '#000000', dark: '#ffffff' 
 export function depthTargets(foundation: Foundation): readonly number[] {
   const { mode, base, tintFloor, textFloor } = foundation;
   const [rest, hover, active] = SUBTLE[mode].map((v) => v * tintFloor) as [number, number, number];
-  const border = SHAPE_MINIMUM * MARGIN * textFloor;
+  const border = SHAPE_MINIMUM * MARGIN * CONTROL[mode] * textFloor;
   const text = TEXT_MINIMUM * MARGIN * Math.max(textFloor, active);
-  const ink = Math.max(text * 1.05, Math.min(INK_CONTRAST, contrast(INK[mode], base) * 0.92));
+  const ink = Math.max(text * 1.05, Math.min(INK_CONTRAST[mode], contrast(INK[mode], base) * 0.94));
   const between = (from: number, to: number, amount: number): number =>
     from * (to / from) ** amount;
 
@@ -60,7 +67,7 @@ export function depthTargets(foundation: Foundation): readonly number[] {
     border,
     between(border, text, 0.5),
     text,
-    between(text, ink, 0.35),
+    between(text, ink, TINT_TEXT[mode]),
     between(text, ink, 0.7),
     ink,
   ];

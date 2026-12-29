@@ -2,7 +2,7 @@
 
 ## Boundary
 
-**In:** brand colors and optional surfaces. **Out:** resolved light and dark tokens, a contrast report and CSS.
+**In:** brand colors and optional surfaces. **Out:** resolved light and dark tokens, a contrast report and CSS variables, plain or in the vocabulary of a UI kit.
 
 Themeform owns scales, semantic roles and their contrast. The application owns its components, its own tokens and every pairing outside the contract.
 
@@ -24,7 +24,9 @@ flowchart TD
 - `domain/` — pure and synchronous: `color` (conversion, WCAG contrast), `surfaces` (foundations), `scale` (targets, path, solver), `family` (roles), `contrast` (measured pairings), `types`. No imports from outside `domain/`.
 - `app/` — `config.ts` (validation and defaults) and `design-system.ts` (`createDesignSystem`).
 - `adapters/` — serializers from a `DesignSystem` to a target format. They import from `domain/` only and MUST NOT compute colors.
-- `index.ts` — intentional exports only. Consumers never deep-import.
+- `domain/kits/` — what a UI kit's variables mean in Themeform's terms, and the pairings its components render.
+- `app/check-shadcn.ts` — measures any theme against those pairings.
+- `index.ts` and `shadcn.ts` — intentional exports only, one entry point per UI kit. Consumers never deep-import.
 
 The library has no runtime dependencies and uses no Node built-ins, so it runs at build time, on a server and in a browser. The command-line interface will be a separate layer that is allowed to touch the file system.
 

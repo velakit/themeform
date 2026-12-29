@@ -2,17 +2,17 @@
 
 Each milestone ships with contract tests and updated docs.
 
-## 1. Engine — done, awaiting visual review
+## 1. Engine — done
 
 Scales, roles, contrast report, custom surfaces, plain CSS, playground in the docs.
 
 _Acceptance:_ thousands of random brands pass every promised pairing in both modes; the brand color is never changed; an independent color library agrees with the math.
 
-## 2. shadcn output and checker
+## 2. shadcn output and checker — done, awaiting visual review
 
 shadcn and Tailwind v4 output. A checker that tests the pairings shadcn components really use, including hover and transparency, on any theme. A demo app that proves it in a browser.
 
-_Acceptance:_ the checker reproduces the known failures of the stock shadcn theme; a generated theme passes, with every required class change documented.
+_Acceptance:_ the checker reproduces the known failures of the stock shadcn theme; a generated theme passes in all eight current styles by changing variables only, except for a listed set of limits.
 
 ## 3. Command line and preview
 

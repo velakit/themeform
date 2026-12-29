@@ -6,6 +6,7 @@ import {
   labToLch,
   lchToLab,
   normalizeHex,
+  parseColor,
   toHex,
   toOklab,
   toOklch,
@@ -66,5 +67,33 @@ describe('color', () => {
   it('measures hue across the 0 degree boundary', () => {
     expect(hueDistance(350, 10)).toBe(20);
     expect(hueDistance(0, 180)).toBe(180);
+  });
+
+  it('reads hex and oklch() values with opacity', () => {
+    const toRgb = converter('rgb');
+
+    for (const input of [
+      '#abc8',
+      '#11223380',
+      'oklch(0.577 0.12 27.325)',
+      'oklch(50% 25% 30)',
+      'oklch(0.5 none none)',
+      'oklch(0.6 0.1 200deg / 40%)',
+      'oklch(1 0 0 / 0.1)',
+    ]) {
+      const { r = 0, g = 0, b = 0, alpha = 1 } = toRgb(input) ?? {};
+      const parsed = parseColor(input) ?? [];
+
+      expect(parsed.length).toBe(4);
+
+      for (const [i, channel] of [r, g, b, alpha].entries()) {
+        const clipped = Math.min(1, Math.max(0, channel));
+
+        expect(Math.abs((parsed[i] as number) - clipped)).toBeLessThan(0.001);
+      }
+    }
+
+    expect(parseColor('hsl(222 47% 11%)')).toBeUndefined();
+    expect(parseColor('oklch(1.2.3 0 0)')).toBeUndefined();
   });
 });

@@ -69,6 +69,63 @@ export function contrast(first: string, second: string): number {
   return a > b ? a / b : b / a;
 }
 
+/** sRGB channels from 0 to 1, not rounded, with opacity. */
+export type Rgba = readonly [r: number, g: number, b: number, alpha: number];
+
+const HEX_ALPHA = /^#(?:[\da-f]{4}|[\da-f]{8})$/i;
+const OKLCH =
+  /^oklch\(\s*(none|[\d.]+%?)\s+(none|[\d.]+%?)\s+(none|-?[\d.]+)(?:deg)?\s*(?:\/\s*(none|[\d.]+%?)\s*)?\)$/i;
+
+/** `none` counts as 0, and 100% as `full`. */
+function component(text: string, full = 1): number {
+  if (text.toLowerCase() === 'none') {
+    return 0;
+  }
+
+  return text.endsWith('%') ? (Number.parseFloat(text) / 100) * full : Number(text);
+}
+
+/** Reads a hex or `oklch()` color. Colors outside sRGB are clipped, as browsers do. */
+export function parseColor(input: string): Rgba | undefined {
+  const value = input.trim();
+  const opaque = normalizeHex(value);
+
+  if (opaque) {
+    return [...channels(opaque), 1];
+  }
+
+  if (HEX_ALPHA.test(value)) {
+    const long = value.length === 9 ? value : value.replaceAll(/[\da-f]/gi, '$&$&');
+
+    return [...channels(long.slice(0, 7)), Number.parseInt(long.slice(7), 16) / 255];
+  }
+
+  const [, l, c, h, alpha = '1'] = OKLCH.exec(value) ?? [];
+
+  if (l === undefined || c === undefined || h === undefined) {
+    return undefined;
+  }
+
+  const lab = lchToLab({ l: component(l), c: component(c, 0.4), h: component(h) });
+  const [r, g, b] = oklabToLinear(lab).map((v) => toEncoded(clamp(v, 0, 1))) as unknown as Rgb;
+  const rgba: Rgba = [r, g, b, clamp(component(alpha), 0, 1)];
+
+  return rgba.some(Number.isNaN) ? undefined : rgba;
+}
+
+/** Source-over compositing in sRGB, as browsers paint. `below` must be opaque. */
+export function paint([r, g, b, alpha]: Rgba, below: Rgba): Rgba {
+  const over = (top: number, bottom: number): number => top * alpha + bottom * (1 - alpha);
+
+  return [over(r, below[0]), over(g, below[1]), over(b, below[2]), 1];
+}
+
+export function rgbaToHex([r, g, b]: Rgba): string {
+  const bytes = [r, g, b].map((v) => Math.round(clamp(v, 0, 1) * 255));
+
+  return `#${bytes.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+}
+
 export function toOklab(hex: string): Oklab {
   const [r, g, b] = channels(hex).map(toLinear) as unknown as Rgb;
   const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);

@@ -59,4 +59,13 @@ describe('toCss', () => {
     expect(toCss(system, { prefix: '' })).toContain('--ring: var(--primary-500);');
     expect(() => toCss(system, { prefix: 'a b' })).toThrow(TypeError);
   });
+
+  it('rejects a color whose variables would replace those of another', () => {
+    const clash = createDesignSystem({
+      brand: { primary: '#2563eb' },
+      colors: { 'primary-on': '#0891b2' },
+    });
+
+    expect(() => toCss(clash)).toThrow('--tf-primary-on-solid');
+  });
 });

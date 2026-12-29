@@ -54,3 +54,25 @@ Normative behaviour for Themeform. MUST describes acceptance behaviour. Changes 
 - `toCss` writes one block for `:root, .light` and one for `.dark`. Both declare every token, so a mode nested inside the other resolves correctly.
 - Steps and sources are literal values. Roles are `var()` references whenever they equal a step or a source. A missing `outline` is written as `transparent`.
 - The default prefix is `tf`. The output needs no runtime.
+
+## 8. Tailwind CSS and shadcn/ui
+
+- Themeform changes CSS variables only. It never edits components and never asks users to.
+- `toTailwind` is `toCss` plus a Tailwind CSS 4 `@theme inline` block with one color utility per token. Tailwind CSS 3 is not supported.
+- `toShadcn` is `toCss` plus every shadcn/ui color variable, declared in both modes, and a full `@theme inline` map. Variables refer to Themeform tokens. A prefix that makes a Themeform variable clash with a shadcn/ui one, such as an empty one, throws.
+- `--primary` is the exact brand color. shadcn/ui also uses it for link text, so links are only as readable as the brand color. With `primary: 'readable'` it is a scale step that passes in both jobs.
+- `--secondary`, `--accent` and `--muted` are neutrals, as in every shadcn/ui theme. A brand's secondary and accent colors are not mapped to them.
+- `style` names the component style. `luma` and `rhea` get a softer `--input`, because they fill whole fields with it. `new-york` gets a darker `--destructive` in dark mode, because it paints white text on it.
+- Extra variables: `success`, `warning`, `info` (each with `-foreground`), `destructive-foreground` and `primary-text`. No shadcn/ui component uses them.
+
+## 9. shadcn/ui checker
+
+- `checkShadcn` measures any theme, given as hex or `oklch()` values, against the pairings shadcn/ui components render. Translucent layers are composited in sRGB and rounded to 8 bits. Missing or unreadable values throw.
+- The pairings are read from the shadcn/ui source at a recorded commit. Not included: disabled and decorative states, six recipes that mix colors in OKLCH, and the white slider thumb of `luma` and `rhea`, which no variable controls.
+- `faded` marks a failure where the component fades the color itself and the same color passes at full opacity. It is measured for each theme, never assumed.
+- With default surfaces, the matching `style` and `primary: 'readable'`, a generated theme MUST have no failures except these:
+  - `faded` ones: focus halos, the focus border of the light delete button, half-transparent placeholders and icons, the small text under a selected calendar day, `trace` descriptions, and the hovered `sera` delete badge;
+  - `luma` and `rhea`: the track and thumb of a switch that is off. `--input` also fills whole text fields there, and a value strong enough for the switch makes the text in those fields unreadable or nearly black;
+  - `new-york`, dark mode: the delete button, delete badge and delete bubble. One `--destructive` is both red text and the background of white text.
+- With the exact brand color, any other failure MUST involve `primary`.
+- Surfaces set by the user are outside this promise. `checkShadcn` reports what they cause.

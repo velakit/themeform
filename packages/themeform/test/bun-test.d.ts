@@ -24,9 +24,11 @@ interface Matchers {
   readonly rejects: Matchers;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- row args are checked by the test callback
+type RowTest = (...args: any[]) => void | Promise<void>;
+
 interface TestEach {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- row args are checked by the test callback
-  (cases: readonly unknown[]): (name: string, fn: (...args: any[]) => void | Promise<void>) => void;
+  (cases: readonly unknown[]): (name: string, fn: RowTest, timeoutMs?: number) => void;
 }
 
 interface TestFunction {

@@ -13,12 +13,28 @@ const PREFIX = /^[a-z][a-z\d-]*$/;
 
 const kebab = (name: string): string => name.replaceAll(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 
-function serialize(system: DesignSystem, mode: Mode, start: string): string {
+/** What every custom property name starts with, `--` included. */
+export function variablePrefix({ prefix = 'tf' }: CssOptions): string {
+  if (prefix !== '' && !PREFIX.test(prefix)) {
+    throw new TypeError('themeform: prefix must be lower-case letters, digits and hyphens');
+  }
+
+  return prefix === '' ? '--' : `--${prefix}-`;
+}
+
+const variable = (path: string, start: string): string =>
+  `${start}${path.split('.').map(kebab).join('-')}`;
+
+/** The declared value of a token: a reference when it points at another variable. */
+export const declare = ({ value, ref }: Token, start: string): string =>
+  ref === undefined ? value : `var(${variable(ref, start)})`;
+
+/** Every token of one mode by its path, in output order. */
+function listTokens(system: DesignSystem, mode: Mode): (readonly [path: string, token: Token])[] {
   const theme: Theme = system[mode];
-  const lines: string[] = [`color-scheme: ${mode};`];
-  const name = (path: string): string => `${start}${path.split('.').map(kebab).join('-')}`;
-  const put = (path: string, { value, ref }: Token): void => {
-    lines.push(`${name(path)}: ${ref === undefined ? value : `var(${name(ref)})`};`);
+  const tokens: (readonly [string, Token])[] = [];
+  const put = (path: string, token: Token): void => {
+    tokens.push([path, token]);
   };
 
   for (const [family, { scale }] of Object.entries(theme.families)) {
@@ -46,7 +62,26 @@ function serialize(system: DesignSystem, mode: Mode, start: string): string {
     put(`${family}.outline`, outline ?? { value: 'transparent' });
   }
 
-  return `${SELECTOR[mode]} {\n${lines.map((line) => `  ${line}\n`).join('')}}\n`;
+  return tokens;
+}
+
+export const tokenVariables = (system: DesignSystem, start: string): string[] =>
+  listTokens(system, 'light').map(([path]) => variable(path, start));
+
+function serialize(system: DesignSystem, mode: Mode, start: string): string {
+  const names = tokenVariables(system, start);
+  const repeated = names.find((name, i) => names.indexOf(name) !== i);
+
+  if (repeated !== undefined) {
+    // A color named `primary-on` and the role `primary.on-solid`, for example.
+    throw new TypeError(`themeform: two tokens would be named ${repeated}; rename that color`);
+  }
+
+  const lines = listTokens(system, mode).map(
+    ([path, token]) => `  ${variable(path, start)}: ${declare(token, start)};\n`,
+  );
+
+  return `${SELECTOR[mode]} {\n  color-scheme: ${mode};\n${lines.join('')}}\n`;
 }
 
 /**
@@ -54,13 +89,20 @@ function serialize(system: DesignSystem, mode: Mode, start: string): string {
  * anywhere resolves its own references instead of inheriting its ancestor's.
  */
 export function toCss(system: DesignSystem, options: CssOptions = {}): string {
-  const prefix = options.prefix ?? 'tf';
-
-  if (prefix !== '' && !PREFIX.test(prefix)) {
-    throw new TypeError('themeform: prefix must be lower-case letters, digits and hyphens');
-  }
-
-  const start = prefix === '' ? '--' : `--${prefix}-`;
+  const start = variablePrefix(options);
 
   return `${serialize(system, 'light', start)}\n${serialize(system, 'dark', start)}`;
+}
+
+/**
+ * The same CSS plus a Tailwind CSS 4 theme, so every token has utilities: `bg-primary-solid`,
+ * `text-content-muted`, `border-danger-300`.
+ */
+export function toTailwind(system: DesignSystem, options: CssOptions = {}): string {
+  const start = variablePrefix(options);
+  const lines = listTokens(system, 'light').map(
+    ([path]) => `  ${variable(path, '--color-')}: var(${variable(path, start)});\n`,
+  );
+
+  return `${toCss(system, options)}\n@theme inline {\n${lines.join('')}}\n`;
 }
