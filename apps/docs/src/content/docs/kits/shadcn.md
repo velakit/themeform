@@ -5,19 +5,28 @@ description: A complete shadcn/ui theme from your brand color, and a checker for
 
 Themeform writes every shadcn/ui color variable for both modes. Your components stay as they are.
 
-```ts
-import { createDesignSystem } from '@velakit/themeform';
-import { toShadcn } from '@velakit/themeform/shadcn';
-
-const system = createDesignSystem({ brand: { primary: '#2563eb' } });
-const css = toShadcn(system, { style: 'nova' });
+```sh
+npm install --save-dev @velakit/themeform
+npx themeform init "#2563eb"
+npx themeform generate
 ```
 
-`style` is the one in your `components.json`, without `base-` or `radix-`. Set it: `luma`, `rhea` and `new-york` use some variables differently from the rest.
+`init` reads your `components.json` and writes this configuration:
+
+```ts
+import { defineDesignSystem } from '@velakit/themeform';
+
+export default defineDesignSystem({
+  brand: { primary: '#2563eb' },
+  outputs: [{ format: 'shadcn', path: 'src/theme.css', style: 'nova' }],
+});
+```
+
+`style` is the one in your `components.json`, without its `base-`, `radix-`, `aria-` or `sdk-` prefix. Keep it in step: `luma`, `rhea` and `new-york` use some variables differently from the rest.
 
 ## Load it after your global styles
 
-Save `css` as `theme.css`. Then create an entry file, and load that one in your application instead of `globals.css`:
+Create an entry file, and load that one in your application instead of `globals.css`:
 
 ```css
 /* main.css */
@@ -39,7 +48,7 @@ shadcn/ui uses one variable, `--primary`, for buttons and for link text. A color
 | `'readable'`        | A shade of your color, one per mode | The same shade, readable in both modes |
 
 ```ts
-const css = toShadcn(system, { style: 'nova', primary: 'readable' });
+outputs: [{ format: 'shadcn', path: 'src/theme.css', style: 'nova', primary: 'readable' }],
 ```
 
 `'readable'` picks its own text color for buttons, so it ignores `onSolid`. If you keep the exact color, use `text-primary-text` for links you write yourself.
@@ -61,11 +70,13 @@ Extra [`colors`](/reference/api/) get CSS variables, such as `--tf-ocean-solid`,
 
 ## Check any theme
 
-`checkShadcn` measures the text and control colors of more than 80 component states, read from the shadcn/ui source, including hover states and see-through layers. It works on themes Themeform did not make: pass `{ light, dark }`, each with every shadcn/ui color variable, named without `--`. Values must be hex or `oklch()`.
+`themeform check` lists the pairs your own theme fails. In code, `checkShadcn` measures the text and control colors of more than 80 component states, read from the shadcn/ui source, including hover states and see-through layers. It works on themes Themeform did not make: pass `{ light, dark }`, each with every shadcn/ui color variable, named without `--`. Values must be hex or `oklch()`.
 
 ```ts
+import { createDesignSystem } from '@velakit/themeform';
 import { checkShadcn, shadcnValues } from '@velakit/themeform/shadcn';
 
+const system = createDesignSystem({ brand: { primary: '#2563eb' } });
 const checks = checkShadcn(shadcnValues(system, { style: 'nova' }), { style: 'nova' });
 
 for (const { id, mode, ratio, passes, faded } of checks) {

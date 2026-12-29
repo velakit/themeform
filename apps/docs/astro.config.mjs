@@ -74,6 +74,7 @@ export default defineConfig({
         {
           label: 'Reference',
           items: [
+            { label: 'Command line', slug: 'reference/cli' },
             { label: 'API', slug: 'reference/api' },
             { label: 'CSS variables', slug: 'reference/css' },
           ],

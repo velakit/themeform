@@ -3,13 +3,23 @@ title: Tailwind CSS
 description: A color utility for every token, on Tailwind CSS 4.
 ---
 
-```ts
-import { createDesignSystem, toTailwind } from '@velakit/themeform';
-
-const css = toTailwind(createDesignSystem({ brand: { primary: '#a6d00b' } }));
+```sh
+npm install --save-dev @velakit/themeform
+npx themeform init "#a6d00b"
 ```
 
-Save `css` as `theme.css` and import it after Tailwind:
+`init` finds Tailwind CSS 4 and writes this configuration:
+
+```ts
+import { defineDesignSystem } from '@velakit/themeform';
+
+export default defineDesignSystem({
+  brand: { primary: '#a6d00b' },
+  outputs: [{ format: 'tailwind', path: 'src/theme.css' }],
+});
+```
+
+Run `npx themeform generate`, then import the file after Tailwind:
 
 ```css
 @import 'tailwindcss';

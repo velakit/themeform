@@ -64,6 +64,10 @@ From `@velakit/themeform/shadcn`. Returns one result per color pair and mode:
 
 Without `style`, it checks every current style at once.
 
+## `defineDesignSystem(config)`
+
+Returns its argument. It gives [`themeform.config.ts`](/reference/cli/) types and completion.
+
 ## Issue codes
 
 | Code                       | Severity  | Meaning                                                 |
