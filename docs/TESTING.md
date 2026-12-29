@@ -8,6 +8,9 @@ Bun test is the primary suite. Random colors come from a seeded generator, so a 
 | Engine    | 12 difficult brands in every appearance, 3000 random brands, random colors in every role, custom surfaces, monotonic scales, distinct states, dark subtle visibility, overrides, issues, three visibly different appearances |
 | Config    | Every rejection names its option and throws `TypeError`                                                                                                                                                                      |
 | CSS       | Both modes declare the same tokens, every reference resolves in its own block, prefix handling                                                                                                                               |
+| shadcn/ui | Known stock failures reproduced, every style over difficult and random brands with an exact list of allowed failures, every variable declared and mapped                                                                     |
 | Packaging | Export list, Node and Bun smoke from the built output, declarations checked without Node types, `npm pack --dry-run`                                                                                                         |
 
-Not covered yet: rendering in a browser, UI-kit components, color-vision deficiency, forced colors.
+`apps/shadcn-demo` renders real components. Comparing its rendered colors with the checker is a manual step in Chrome.
+
+Not covered yet: other browsers, color-vision deficiency, forced colors.

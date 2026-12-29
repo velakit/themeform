@@ -90,6 +90,7 @@ Legacy `new-york-v4` uses **white on solid `destructive`** (light 4.76, dark `/6
 - **One dark `--destructive` cannot serve both the new styles and `new-york-v4`** including hover: no solution exists. The adapter must know the installed style (`components.json` > `style`).
 - `--ring`: light L <= 0.665. The `ring/30` halo can never reach 3:1 in rhea, luma, mira, sera, so the opaque 1px border has to carry focus.
 - `--input` is border, fill (`/20`-`/90`) and switch track. In rhea and mira a 3:1 value breaks the default placeholder; it is solvable only by moving `--input` and `--muted-foreground` together.
+- **Corrected on 2026-12-29:** the patch below does not fix every text pair. See [shadcn-pairings.md](shadcn-pairings.md).
 - **Minimal patch, tested in all 8 styles**: light `muted-foreground 0.52`, `ring 0.55`, `destructive 0.49 0.2 27`; dark `ring 0.708`, `destructive 0.86 0.09 20`. Every text pair above then passes. What remains is input border, switch track and halo.
 - **Translucent menus cannot be guaranteed**: `popover/70` over an unknown backdrop drops `muted-foreground` to 2.24 (light over black) and 2.55 (dark over white). Primary text stays at 6.3 or above. The library should warn, not claim to solve.
 
