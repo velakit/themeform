@@ -51,6 +51,9 @@ jobs:
       - name: Build docs
         run: bun run --filter docs build
 
+      - name: Build and type-check the shadcn demo
+        run: bun run --filter shadcn-demo build && bun run --filter shadcn-demo check-types
+
       - name: Smoke-test with Node.js
         run: node verification/runtime-smoke.mjs
         working-directory: packages/themeform

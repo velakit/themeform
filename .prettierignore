@@ -3,3 +3,7 @@ node_modules
 .astro
 bun.lock
 docs/research
+# Written by the shadcn CLI and by Themeform.
+apps/shadcn-demo/src/kits
+apps/shadcn-demo/src/globals.css
+apps/shadcn-demo/src/theme.css

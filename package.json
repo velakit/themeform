@@ -8,7 +8,7 @@
   "type": "module",
   "scripts": {
     "dev": "bun run --filter '*' dev",
-    "build": "bun run --filter @velakit/themeform build && bun run --filter docs build",
+    "build": "bun run --filter @velakit/themeform build && bun run --filter docs build && bun run --filter shadcn-demo build",
     "check-types": "bun run --filter '*' check-types",
     "test": "bun run --filter @velakit/themeform test",
     "lint": "eslint .",

@@ -6,6 +6,7 @@ Workspace for the [`@velakit/themeform`](packages/themeform) library and its [do
 
 ```text
 apps/docs/           Astro Starlight documentation (GitHub Pages)
+apps/shadcn-demo/    Real shadcn/ui components with generated themes
 packages/themeform/  The npm package
 docs/                Decisions, testing, tooling and research
 ```
@@ -18,7 +19,7 @@ Start with [AGENTS.md](AGENTS.md). Behaviour: [CONTRACT](packages/themeform/CONT
 
 ```sh
 bun install
-bun run build        # library, then docs
+bun run build        # library, docs, demo
 bun run test
 bun run check-types
 bun run lint
