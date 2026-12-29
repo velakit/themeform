@@ -7,6 +7,12 @@ import {
   toCss,
 } from '@velakit/themeform';
 import { type ShadcnOptions, checkShadcn, shadcnValues, toShadcn } from '@velakit/themeform/shadcn';
+import {
+  type SpartanOptions,
+  checkSpartan,
+  spartanValues,
+  toSpartan,
+} from '@velakit/themeform/spartan';
 
 const config: DesignSystemConfig = {
   brand: { primary: { color: '#6366f1', onSolid: '#ffffff' }, neutral: '#18181b' },
@@ -29,4 +35,13 @@ export function applyShadcn(style: HTMLStyleElement, options: ShadcnOptions): nu
   style.textContent = toShadcn(system, options);
 
   return checkShadcn(shadcnValues(system, options), options).filter(({ passes }) => !passes).length;
+}
+
+export function applySpartan(style: HTMLStyleElement, options: SpartanOptions): number {
+  const system = createDesignSystem(config);
+
+  style.textContent = toSpartan(system, options);
+
+  return checkSpartan(spartanValues(system, options), options).filter(({ passes }) => !passes)
+    .length;
 }

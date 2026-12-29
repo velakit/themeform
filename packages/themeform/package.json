@@ -46,6 +46,10 @@
     "./shadcn": {
       "types": "./dist/shadcn.d.ts",
       "import": "./dist/shadcn.js"
+    },
+    "./spartan": {
+      "types": "./dist/spartan.d.ts",
+      "import": "./dist/spartan.js"
     }
   },
   "scripts": {

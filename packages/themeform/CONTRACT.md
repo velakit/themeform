@@ -68,11 +68,11 @@ Normative behaviour for Themeform. MUST describes acceptance behaviour. Changes 
 ## 9. shadcn/ui checker
 
 - `checkShadcn` measures any theme, given as hex or `oklch()` values, against the pairings shadcn/ui components render. Translucent layers are composited in sRGB and rounded to 8 bits. Missing or unreadable values throw.
-- The pairings are read from the shadcn/ui source at a recorded commit. Not included: disabled and decorative states, six recipes that mix colors in OKLCH, and the white slider thumb of `luma` and `rhea`, which no variable controls.
+- The pairings are read from the shadcn/ui source at a recorded commit. Not included: disabled and decorative states, six recipes that mix colors in OKLCH, the empty marker inside a questionnaire choice, whose own border shows the control, and the white slider thumb of `luma` and `rhea`, which no variable controls.
 - `faded` marks a failure where the component fades the color itself and the same color passes at full opacity. It is measured for each theme, never assumed.
 - With default surfaces, the matching `style` and `primary: 'readable'`, a generated theme MUST have no failures except these:
   - `faded` ones: focus halos, the focus border of the light delete button, half-transparent placeholders and icons, the small text under a selected calendar day, `trace` descriptions, and the hovered `sera` delete badge;
-  - `luma` and `rhea`: the track and thumb of a switch that is off. `--input` also fills whole text fields there, and a value strong enough for the switch makes the text in those fields unreadable or nearly black;
+  - `luma` and `rhea`: switches that are off, and empty checkboxes and radio buttons, which have the same fill (`switch.unchecked`). `--input` also fills whole text fields there, and a value strong enough for them makes the text in those fields unreadable or nearly black;
   - `new-york`, dark mode: the delete button, delete badge and delete bubble. One `--destructive` is both red text and the background of white text.
 - With the exact brand color, any other failure MUST involve `primary`.
 - Surfaces set by the user are outside this promise. `checkShadcn` reports what they cause.
@@ -81,12 +81,22 @@ Normative behaviour for Themeform. MUST describes acceptance behaviour. Changes 
 
 - Commands: `init [color]`, `generate`, `check` and `preview`. Unknown commands, options and arguments MUST fail.
 - The configuration is the default export of `themeform.config.ts`, `.mts`, `.js` or `.mjs` in the current directory, or the file given with `--config`. Parent directories are not searched. The export is an object, or a promise of one.
-- `outputs` lists the files to write, each with a `format` (`css`, `tailwind` or `shadcn`), a `path` ending in `.css` and the options of that format. Paths are relative to the configuration file, and no two may lead to the same file. `createDesignSystem` ignores `outputs`, so an application can use the same object.
+- `outputs` lists the files to write, each with a `format` (`css`, `tailwind`, `shadcn` or `spartan`), a `path` ending in `.css` and the options of that format. Paths are relative to the configuration file, and no two may lead to the same file. `createDesignSystem` ignores `outputs`, so an application can use the same object.
 - `generate` validates everything before it writes anything. It creates missing directories, prepares every file before it replaces any, follows links, keeps file permissions, and leaves a file alone when its content is already right.
 - Generated files start with a header that says so, without a date or version. `generate` MUST NOT replace a file that does not start with that header unless `--force` is given.
 - `check` never writes. It fails when an output is missing or differs from what `generate` would write. Line endings are ignored. A file that differs only in white space is reported as reformatted.
 - `generate` and `check` report every contrast problem. A problem fails `check` only with `--strict`, because an exact brand color can make one unavoidable. `faded` pairings are not counted.
-- `init` writes a configuration file and nothing else. It never replaces one. It reads `components.json` and `package.json` to choose the format and never asks questions.
+- `init` writes a configuration file and nothing else. It never replaces one. It reads `package.json` and `components.json` to choose the format and never asks questions. It says so when it cannot tell the component style.
 - `preview` writes one self-contained HTML file that makes no network requests, and follows the same rule about files it did not write. It opens only with `--open`.
 - Exit codes: 0 for success, 1 when `check` finds a problem, 2 for wrong usage, an invalid configuration or a file that cannot be read or written.
 - Results go to standard output, errors and warnings to standard error.
+
+## 11. Spartan
+
+- `toSpartan`, `spartanValues` and `checkSpartan` follow sections 8 and 9. Spartan uses the same variables with the same meanings, so a style that both kits have gets the same values.
+- `style` is `nova`, `vega`, `lyra`, `maia`, `mira` or `luma`.
+- Dark variables are declared for `.dark` and `:root.dark`. Spartan's generator writes the latter, which would otherwise win over any `.dark` rule.
+- `checkSpartan` uses pairings read from the Spartan source, which differ from shadcn/ui in hover states, radio buttons and calendars. Not included: the rows section 9 leaves out, and tinted chat bubbles.
+- The promise of section 9 holds with these exceptions:
+  - `faded`: focus halos, the focus border of the light delete button, command placeholders, icons that remove a chip, days outside the month and the small text under a selected day, and `trace` descriptions;
+  - `luma`: `switch.unchecked`, as in section 9, and the border of an empty radio button.

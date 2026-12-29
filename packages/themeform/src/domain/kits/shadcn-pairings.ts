@@ -2,23 +2,7 @@
 // (2026-12-29). Only recipes that WCAG 2.2 AA applies to are listed; disabled and purely decorative
 // ones are not. Method and coverage: docs/research/shadcn-pairings.md.
 
-export type PairingKind = 'text' | 'shape';
-
-/** `token` or `token/alpha`, as in Tailwind: `destructive/20` is destructive at 20% opacity. */
-export type PairingRow = readonly [
-  id: string,
-  kind: PairingKind,
-  mode: 'light' | 'dark' | 'both',
-  foreground: string,
-  /** Painted bottom to top over the surface. Empty when the text sits on the surface itself. */
-  layers: string,
-  /** Surfaces the component can sit on. Empty when the last layer is opaque. */
-  surfaces: string,
-  /** `current` stands for the eight current styles. */
-  styles: string,
-  /** Painted under a translucent border, but not next to it. */
-  under?: string,
-];
+import type { PairingRow } from './pairings.js';
 
 // prettier-ignore
 export const SHADCN_PAIRINGS: readonly PairingRow[] = [
@@ -180,6 +164,9 @@ export const SHADCN_PAIRINGS: readonly PairingRow[] = [
   ['code-block.destructive', 'text', 'light', 'destructive', 'destructive/5', 'background card popover', 'luma rhea'],
   ['code-block.destructive', 'text', 'dark', 'destructive', 'destructive/10', 'background card popover', 'luma rhea'],
   ['code-block.line-number.highlighted', 'text', 'both', 'muted-foreground', 'muted foreground/5', '', 'luma rhea'],
+  ['code-block.line-number.removed', 'text', 'light', 'muted-foreground', 'destructive/10', 'background card popover', 'nova vega maia lyra mira sera'],
+  ['code-block.line-number.removed', 'text', 'dark', 'muted-foreground', 'input/30 destructive/10', 'background card popover', 'nova vega maia lyra mira sera'],
+  ['code-block.line-number.removed', 'text', 'both', 'muted-foreground', 'muted destructive/10', '', 'luma rhea'],
   ['code-block.removed-marker', 'text', 'dark', 'destructive', 'input/30 destructive/10', 'background card popover', 'nova vega maia lyra mira sera'],
   ['code-block.removed-marker', 'text', 'both', 'destructive', 'muted destructive/10', '', 'luma rhea'],
   ['questionnaire.choice.checked.description', 'text', 'light', 'muted-foreground', 'primary/10', 'background card popover', 'maia mira luma rhea'],

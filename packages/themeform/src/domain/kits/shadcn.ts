@@ -31,15 +31,19 @@ export interface ShadcnOptions {
   readonly primary?: 'exact' | 'readable';
 }
 
-export function assertStyle(style: ShadcnStyle | undefined): void {
-  const known: readonly unknown[] = [...SHADCN_STYLES, 'new-york', undefined];
-
-  if (!known.includes(style)) {
-    throw new TypeError(
-      `themeform: style must be one of ${SHADCN_STYLES.join(', ')}, new-york, without its base-, radix-, aria- or sdk- prefix`,
-    );
+/** Throws unless `style` is one of `known`, or absent. */
+export function assertStyle(style: unknown, known: readonly string[], hint = ''): void {
+  if (style !== undefined && !known.includes(style as string)) {
+    throw new TypeError(`themeform: style must be one of ${known.join(', ')}${hint}`);
   }
 }
+
+export const assertShadcnStyle = (style: unknown): void =>
+  assertStyle(
+    style,
+    [...SHADCN_STYLES, 'new-york'],
+    ', without its base-, radix-, aria- or sdk- prefix',
+  );
 
 const WHITE: Token = { value: '#ffffff' };
 const CHART_STEPS = [300, 400, 500, 600, 700] as const;
@@ -50,7 +54,7 @@ export function mapShadcn(
   mode: Mode,
   { style, primary = 'exact' }: ShadcnOptions = {},
 ): Record<string, Token> {
-  assertStyle(style);
+  assertShadcnStyle(style);
 
   if (primary !== 'exact' && primary !== 'readable') {
     throw new TypeError("themeform: primary must be 'exact' or 'readable'");

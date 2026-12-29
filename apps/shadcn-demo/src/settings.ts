@@ -1,7 +1,7 @@
 import { type Appearance, createDesignSystem } from '@velakit/themeform';
 import {
-  type ShadcnCheck,
-  type ShadcnThemeValues,
+  type KitCheck,
+  type KitThemeValues,
   checkShadcn,
   shadcnValues,
   toShadcn,
@@ -46,12 +46,12 @@ export function themeCss(settings: Settings): string {
 }
 
 /** Failing pairings of the current theme and style, on their worst surface. */
-export function failures(settings: Settings): ShadcnCheck[] {
-  const values: ShadcnThemeValues =
+export function failures(settings: Settings): KitCheck[] {
+  const values: KitThemeValues =
     settings.theme === 'stock'
       ? { light: stockValues(stock(':root')), dark: stockValues(stock('.dark')) }
       : shadcnValues(design(settings), settings);
-  const worst = new Map<string, ShadcnCheck>();
+  const worst = new Map<string, KitCheck>();
 
   for (const check of checkShadcn(values, { style: settings.style })) {
     const key = `${check.mode} ${check.id}`;

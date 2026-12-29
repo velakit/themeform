@@ -11,7 +11,7 @@ const blockStatements = ['if', 'for', 'while', 'switch', 'try', 'function', 'cla
 
 export default config(
   {
-    ignores: ['**/dist/**', '**/node_modules/**', '**/.astro/**', 'apps/shadcn-demo/src/kits/**'],
+    ignores: ['**/dist/**', '**/node_modules/**', '**/.astro/**', 'apps/*/src/kits/**'],
   },
   eslint.configs.recommended,
   tseslintConfigs.recommended,
@@ -36,7 +36,9 @@ export default config(
       // '@velakit/themeform' is a self-import from verification/, resolved from dist after a build.
       'import-x/no-unresolved': [
         'error',
-        { ignore: ['^bun:', '^astro:', '^@velakit/themeform(/shadcn)?$'] },
+        {
+          ignore: ['^bun:', '^astro:', '^@(nova|luma)/', '^@velakit/themeform(/shadcn|/spartan)?$'],
+        },
       ],
       // Oxlint correctness (error) and suspicious (warn) unicorn rules.
       // consistent-function-scoping stays off. The unicorn recommended preset is not enabled.

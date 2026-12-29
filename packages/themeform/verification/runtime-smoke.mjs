@@ -1,6 +1,7 @@
 // Imports the built package by name, the way a consumer would, and generates one theme.
 import { createDesignSystem, toCss, toTailwind } from '@velakit/themeform';
 import { checkShadcn, shadcnValues, toShadcn } from '@velakit/themeform/shadcn';
+import { checkSpartan, spartanValues, toSpartan } from '@velakit/themeform/spartan';
 
 const fail = (message) => {
   throw new Error(`runtime smoke: ${message}`);
@@ -24,6 +25,14 @@ const theme = shadcnValues(system, { style: 'nova', primary: 'readable' });
 
 if (checkShadcn(theme, { style: 'nova' }).some(({ passes, faded }) => !passes && !faded)) {
   fail('shadcn checker');
+}
+
+if (!toSpartan(system, { style: 'nova' }).includes(':root.dark {')) fail('spartan');
+
+const spartan = spartanValues(system, { style: 'nova', primary: 'readable' });
+
+if (checkSpartan(spartan, { style: 'nova' }).some(({ passes, faded }) => !passes && !faded)) {
+  fail('spartan checker');
 }
 
 console.log('runtime smoke ok');

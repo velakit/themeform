@@ -7,7 +7,7 @@ import {
   toTailwind,
 } from '../src/index.js';
 import {
-  type ShadcnCheck,
+  type KitCheck,
   type ShadcnOptions,
   type ShadcnStyle,
   checkShadcn,
@@ -21,7 +21,7 @@ import { BRANDS, createRandom, randomHex } from './helpers.js';
 const APPEARANCES: readonly Appearance[] = ['neutral', 'balanced', 'expressive'];
 const system = createDesignSystem({ brand: { primary: '#2563eb' } });
 
-const usesPrimary = ({ foreground, background }: ShadcnCheck): boolean =>
+const usesPrimary = ({ foreground, background }: KitCheck): boolean =>
   /\bprimary\b/.test(`${foreground} ${background}`);
 
 // What may still fail in a generated theme. Everything here is documented in CONTRACT §9.

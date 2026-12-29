@@ -17,4 +17,10 @@ describe('package entry', () => {
 
     expect(Object.keys(entry).toSorted()).toEqual(['checkShadcn', 'shadcnValues', 'toShadcn']);
   });
+
+  it('exports only the intended Spartan values', async () => {
+    const entry: object = await import('../src/spartan.js');
+
+    expect(Object.keys(entry).toSorted()).toEqual(['checkSpartan', 'spartanValues', 'toSpartan']);
+  });
 });
