@@ -14,7 +14,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         changes. The text, borders and backgrounds around it are solved for contrast.
       </p>
       <p class="links">
-        <a href={`${base}/start/quickstart/`}>Quickstart</a>
+        <a class="start" href={`${base}/start/quickstart/`}>Quickstart</a>
         <a href="https://github.com/velakit/themeform">GitHub</a>
       </p>
     </div>
@@ -47,14 +47,33 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   .links {
     display: flex;
-    gap: 1.5rem;
-    margin-top: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1.5rem;
   }
 
   a {
     color: inherit;
     font-weight: 650;
     text-underline-offset: 0.25em;
+  }
+
+  /* The label pairing inverted, so its contrast is the one Themeform already guarantees. */
+  .start {
+    padding: 0.7rem 1.6rem;
+    border-radius: 0.5rem;
+    background: var(--tf-primary-on-solid);
+    color: var(--tf-primary-solid);
+    text-decoration: none;
+  }
+
+  .start:hover {
+    text-decoration: underline;
+  }
+
+  .links .start:focus-visible {
+    outline-color: var(--tf-primary-on-solid);
   }
 
   @media (min-width: 60rem) {
