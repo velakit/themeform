@@ -6,8 +6,8 @@ description: What works today and what comes next.
 | Milestone                | Status  |
 | ------------------------ | ------- |
 | Engine and plain CSS     | Done    |
-| shadcn output, checker   | Next    |
-| Command line and preview | Planned |
+| shadcn output, checker   | Done    |
+| Command line and preview | Next    |
 | Spartan output           | Planned |
 | First npm release        | Planned |
 

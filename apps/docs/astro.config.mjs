@@ -58,6 +58,13 @@ export default defineConfig({
           ],
         },
         {
+          label: 'UI kits',
+          items: [
+            { label: 'shadcn/ui', slug: 'kits/shadcn' },
+            { label: 'Tailwind CSS', slug: 'kits/tailwind' },
+          ],
+        },
+        {
           label: 'Adapt it',
           items: [
             { label: 'Use your own backgrounds', slug: 'adapt/backgrounds' },

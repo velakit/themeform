@@ -14,7 +14,7 @@ This page wears the theme you picked above. Its background, text, links and bord
 import { createDesignSystem, toCss } from '@velakit/themeform';
 
 const system = createDesignSystem({
-  brand: { primary: '#12c46b' },
+  brand: { primary: '#a6d00b' },
   appearance: 'expressive',
 });
 const css = toCss(system);
@@ -31,4 +31,8 @@ A yellow button cannot carry readable white text. Themeform keeps your yellow an
 - **[Links](/colors/roles/)** use a separate shade that reads on every surface.
 - **[Surfaces](/colors/surfaces/)** stay gray, or take as much of the brand hue as you ask for.
 
-Themeform is not on npm yet. The engine and CSS output work today; [the roadmap](/roadmap/) lists the shadcn and Spartan outputs that come next.
+## Works with your UI kit
+
+Themeform writes complete [shadcn/ui](/kits/shadcn/) themes and [Tailwind CSS](/kits/tailwind/) utilities. It changes CSS variables and nothing else, so your components stay as they are.
+
+Themeform is not on npm yet. [The roadmap](/roadmap/) lists what comes next.

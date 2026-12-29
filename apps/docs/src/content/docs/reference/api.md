@@ -35,6 +35,35 @@ A token is `{ value, ref? }`. `value` is the final hex string. `ref` names the s
 
 Returns CSS text. `options.prefix` changes the variable prefix from `tf`; an empty string removes it. See [CSS variables](/reference/css/).
 
+## `toTailwind(system, options?)`
+
+`toCss` plus a color utility for every token. Same options. See [Tailwind CSS](/kits/tailwind/).
+
+## `toShadcn(system, options?)`
+
+From `@velakit/themeform/shadcn`. Returns a complete [shadcn/ui](/kits/shadcn/) theme as CSS text.
+
+| Option    | Type                    | Notes                                                                        |
+| --------- | ----------------------- | ---------------------------------------------------------------------------- |
+| `style`   | `ShadcnStyle`           | `nova`, `vega`, `maia`, `lyra`, `mira`, `luma`, `rhea`, `sera` or `new-york` |
+| `primary` | `'exact' \| 'readable'` | Default `'exact'`                                                            |
+| `prefix`  | `string`                | As in `toCss`, but it cannot be empty                                        |
+
+`shadcnValues(system, options?)` returns the same theme as `{ light, dark }` objects of hex values.
+
+## `checkShadcn(theme, { style }?)`
+
+From `@velakit/themeform/shadcn`. Returns one result per color pair and mode:
+
+| Field                      | Contents                                                     |
+| -------------------------- | ------------------------------------------------------------ |
+| `id`, `kind`, `mode`       | Component state, `'text'` or `'shape'`, and mode             |
+| `foreground`, `background` | Variables and opacities, such as `destructive/20 on card`    |
+| `ratio`, `minimum`         | Measured and required contrast                               |
+| `passes`, `faded`          | `faded`: it fails only because the component fades the color |
+
+Without `style`, it checks every current style at once.
+
 ## Issue codes
 
 | Code                       | Severity  | Meaning                                                 |

@@ -4,7 +4,7 @@ description: Turn one brand color into light and dark CSS variables.
 ---
 
 :::caution
-Themeform is not published yet. The engine works and is tested; the command line and the shadcn and Spartan outputs are [planned](/roadmap/).
+Themeform is not published yet. The engine works and is tested; the command line and the Spartan output are [planned](/roadmap/).
 :::
 
 ```ts
@@ -30,6 +30,8 @@ const css = toCss(system);
   color: var(--tf-primary-text); /* not solid: links need their own readable color */
 }
 ```
+
+Using [shadcn/ui](/kits/shadcn/) or [Tailwind CSS](/kits/tailwind/)? There is an output for each.
 
 ## Add more colors
 
